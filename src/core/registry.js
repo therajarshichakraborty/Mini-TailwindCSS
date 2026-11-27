@@ -33,6 +33,7 @@ export function createRegistry() {
         order: order++,
         negative: options.negative ?? false,
         bare: options.bare ?? false,
+        modifiers: options.modifiers ?? false,
         suggest: options.suggest ?? null,
         group: options.group ?? null,
       });

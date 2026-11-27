@@ -116,7 +116,7 @@ export function registerFont(api) {
       if (fontWeight) decls["font-weight"] = fontWeight;
       return decls;
     },
-    { suggest: (theme) => Object.keys(theme.fontSize) },
+    { modifiers: true, suggest: (theme) => Object.keys(theme.fontSize) },
   );
 
   api.functional(

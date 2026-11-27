@@ -67,7 +67,7 @@ export function createEngine(userConfig = {}) {
       if (input.negative && !entry.negative) continue;
       const output = normalizeResult(entry.handler(input, context));
       if (!output) continue;
-      if (input.modifier) {
+      if (input.modifier && !entry.modifiers) {
         const withoutModifier = normalizeResult(entry.handler({ ...input, modifier: null }, context));
         if (withoutModifier && JSON.stringify(withoutModifier.rules) === JSON.stringify(output.rules)) continue;
       }
