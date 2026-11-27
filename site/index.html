@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Tailwind: Tailwind syntax, zero build step</title>
+    <meta name="description" content="Mini Tailwind is a Tailwind-compatible just-in-time CSS engine. Use one script tag in the browser or compile static CSS with a zero-dependency CLI." />
+    <meta name="theme-color" content="#07070a" />
+    <meta property="og:title" content="Mini Tailwind" />
+    <meta property="og:description" content="Tailwind syntax. Zero build step. A just-in-time utility CSS engine in 24 kB." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://raw.githubusercontent.com/therajarshichakraborty/Mini-TailwindCSS/main/.github/assets/hero.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script>
+      try {
+        const stored = localStorage.getItem("mt-theme");
+        if (stored === "light") document.documentElement.classList.remove("dark");
+      } catch {}
+    </script>
+    <noscript><style>html body { opacity: 1 }</style></noscript>
+  </head>
+  <body class="bg-canvas text-fg font-sans antialiased selection:bg-brand-500/30 overflow-x-hidden">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-brand-500 focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
+
+    <header id="nav" class="fixed inset-x-0 top-0 z-50 transition-all duration-500 data-[scrolled]:bg-canvas/70 data-[scrolled]:backdrop-blur-xl data-[scrolled]:shadow-[0_1px_0_var(--line)]">
+      <div class="mx-auto flex h-16 max-w-7xl items-center gap-6 px-5 md:px-8">
+        <a href="#top" class="group flex items-center gap-2.5 font-medium tracking-tight" aria-label="Mini Tailwind home">
+          <span class="relative grid size-8 place-items-center rounded-[10px] bg-gradient-to-br from-brand-400 via-brand-500 to-sky-400 shadow-[0_0_0_1px_rgb(255_255_255/0.15)_inset,0_8px_24px_-8px_rgb(116_96_250/0.8)] transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-105">
+            <svg viewBox="0 0 24 24" class="size-[18px] text-white" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 15c2.5-5 5.5-5 8 0s5.5 5 8 0" /><path d="M4 9c2.5-5 5.5-5 8 0s5.5 5 8 0" opacity=".55" /></svg>
+          </span>
+          <span class="text-[15px]">Mini Tailwind</span>
+          <span class="hidden rounded-full border border-line px-2 py-0.5 font-mono text-[10px] text-muted sm:inline-block">v2.0</span>
+        </a>
+
+        <nav class="ml-4 hidden items-center gap-1 text-sm text-muted lg:flex" aria-label="Primary">
+          <a href="#features" class="rounded-full px-3 py-1.5 transition-colors hover:bg-fg/5 hover:text-fg">Features</a>
+          <a href="#playground" class="rounded-full px-3 py-1.5 transition-colors hover:bg-fg/5 hover:text-fg">Playground</a>
+          <a href="#explorer" class="rounded-full px-3 py-1.5 transition-colors hover:bg-fg/5 hover:text-fg">Utilities</a>
+          <a href="#palette" class="rounded-full px-3 py-1.5 transition-colors hover:bg-fg/5 hover:text-fg">Palette</a>
+          <a href="#showcase" class="rounded-full px-3 py-1.5 transition-colors hover:bg-fg/5 hover:text-fg">Showcase</a>
+          <a href="#install" class="rounded-full px-3 py-1.5 transition-colors hover:bg-fg/5 hover:text-fg">Docs</a>
+        </nav>
+
+        <div class="ml-auto flex items-center gap-2">
+          <button data-command-open class="group hidden h-9 items-center gap-3 rounded-full border border-line bg-surface/60 pl-3 pr-1.5 text-sm text-subtle transition-colors hover:border-strong hover:text-muted md:flex">
+            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <span class="pr-6">Search utilities</span>
+            <kbd class="rounded-full border border-line bg-raised px-2 py-0.5 font-mono text-[11px] text-muted">Ctrl K</kbd>
+          </button>
+          <button id="theme-toggle" class="grid size-9 place-items-center rounded-full border border-line text-muted transition-colors hover:border-strong hover:text-fg" aria-label="Toggle color theme">
+            <svg class="hidden size-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
+            <svg class="block size-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" /></svg>
+          </button>
+          <a href="https://github.com/therajarshichakraborty/Mini-TailwindCSS" target="_blank" rel="noopener" class="grid size-9 place-items-center rounded-full border border-line text-muted transition-colors hover:border-strong hover:text-fg" aria-label="GitHub repository">
+            <svg class="size-4" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" /></svg>
+          </a>
+          <a href="#install" class="hidden h-9 items-center gap-1.5 rounded-full bg-fg px-4 text-sm font-medium text-canvas transition-all hover:bg-fg/85 sm:flex">
+            Get started
+            <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="top" class="noise relative isolate overflow-hidden pt-32 pb-20 md:pt-44 md:pb-28">
+        <div class="grid-backdrop pointer-events-none absolute inset-0 -z-10"></div>
+        <div id="spotlight" class="spotlight pointer-events-none absolute inset-0 -z-10 transition-opacity duration-700"></div>
+        <div class="pointer-events-none absolute left-1/2 top-[-18rem] -z-20 h-[44rem] w-[64rem] -translate-x-1/2 opacity-70 dark:opacity-100">
+          <div class="absolute inset-0 animate-aurora rounded-full bg-[conic-gradient(from_120deg,rgb(116_96_250/0.35),rgb(56_189_248/0.22),rgb(52_211_153/0.18),rgb(116_96_250/0.35))] blur-3xl"></div>
+        </div>
+
+        <div class="mx-auto max-w-7xl px-5 md:px-8">
+          <a href="#features" class="animate-rise group mx-auto flex w-fit items-center gap-2 rounded-full border border-line bg-surface/60 py-1 pl-1 pr-3 text-[13px] text-muted backdrop-blur transition-colors hover:border-strong hover:text-fg">
+            <span class="rounded-full bg-brand-500/15 px-2 py-0.5 text-[11px] font-medium text-brand-300 dark:text-brand-300">New</span>
+            <span class="sm:hidden">Mini Tailwind v2 is here</span><span class="hidden sm:inline">Container queries, <span class="font-mono text-[12px]">@apply</span> and a real CLI in v2</span>
+            <svg class="size-3 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6" /></svg>
+          </a>
+
+          <h1 class="animate-rise mx-auto mt-8 max-w-5xl text-center text-[clamp(2.75rem,8vw,6.5rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-balance [animation-delay:80ms]">
+            Tailwind syntax.
+            <span class="block bg-gradient-to-r from-fg via-fg/80 to-fg/50 bg-clip-text font-display font-normal italic tracking-[-0.02em] text-transparent">Zero build step.</span>
+          </h1>
+
+          <p class="animate-rise mx-auto mt-7 max-w-2xl text-center text-lg leading-relaxed text-muted text-pretty md:text-xl [animation-delay:160ms]">
+            Mini Tailwind is a just-in-time utility engine that compiles the classes you already know, in the browser as you type them or into static CSS with a tiny CLI.
+          </p>
+
+          <div class="animate-rise mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row [animation-delay:240ms]">
+            <a href="#playground" class="group relative inline-flex h-12 items-center gap-2 overflow-hidden rounded-full bg-brand-500 px-6 font-medium text-white shadow-[0_0_0_1px_rgb(255_255_255/0.12)_inset,0_10px_40px_-10px_rgb(116_96_250/0.9)] transition-all duration-300 hover:bg-brand-400 hover:shadow-[0_0_0_1px_rgb(255_255_255/0.2)_inset,0_14px_50px_-10px_rgb(116_96_250/1)]">
+              <span class="absolute inset-0 animate-shimmer bg-[linear-gradient(110deg,transparent_35%,rgb(255_255_255/0.25)_50%,transparent_65%)] bg-[length:200%_100%]"></span>
+              <span class="relative">Open the playground</span>
+              <svg class="relative size-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+            <button data-copy="npm i mini-tailwind-cli" class="group inline-flex h-12 items-center gap-3 rounded-full border border-line bg-surface/70 pl-5 pr-2 font-mono text-sm text-muted backdrop-blur transition-colors hover:border-strong hover:text-fg">
+              <span class="text-subtle">$</span> npm i mini-tailwind-cli
+              <span class="grid size-8 place-items-center rounded-full bg-fg/5 transition-colors group-hover:bg-fg/10">
+                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
+              </span>
+            </button>
+          </div>
+
+          <dl class="animate-rise mx-auto mt-14 grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line text-center md:grid-cols-4 [animation-delay:320ms]">
+            <div class="bg-canvas/80 px-4 py-5 backdrop-blur">
+              <dt class="text-xs text-subtle">Runtime, gzipped</dt>
+              <dd class="mt-1 font-mono text-xl font-medium tabular-nums">24<span class="text-subtle"> kB</span></dd>
+            </div>
+            <div class="bg-canvas/80 px-4 py-5 backdrop-blur">
+              <dt class="text-xs text-subtle">Dependencies</dt>
+              <dd class="mt-1 font-mono text-xl font-medium tabular-nums">0</dd>
+            </div>
+            <div class="bg-canvas/80 px-4 py-5 backdrop-blur">
+              <dt class="text-xs text-subtle">Known utilities</dt>
+              <dd class="mt-1 font-mono text-xl font-medium tabular-nums" data-stat="catalogue">5,000+</dd>
+            </div>
+            <div class="bg-canvas/80 px-4 py-5 backdrop-blur">
+              <dt class="text-xs text-subtle">To style this page</dt>
+              <dd class="mt-1 font-mono text-xl font-medium tabular-nums"><span data-stat="duration">0</span><span class="text-subtle"> ms</span></dd>
+            </div>
+          </dl>
+
+          <div class="animate-rise relative mx-auto mt-20 max-w-6xl [animation-delay:420ms]">
+            <div class="absolute -inset-px -z-10 rounded-[22px] bg-gradient-to-b from-brand-400/40 via-line to-transparent"></div>
+            <div class="absolute -inset-x-20 -top-20 -z-20 h-64 bg-brand-500/20 blur-[100px]"></div>
+            <div id="compiler" class="overflow-hidden rounded-[21px] bg-surface shadow-[0_40px_120px_-30px_rgb(0_0_0/0.6)]">
+              <div class="flex h-11 items-center gap-3 border-b border-line bg-raised/50 px-4">
+                <div class="flex gap-1.5">
+                  <span class="size-3 rounded-full bg-[#ff5f57]"></span>
+                  <span class="size-3 rounded-full bg-[#febc2e]"></span>
+                  <span class="size-3 rounded-full bg-[#28c840]"></span>
+                </div>
+                <div class="ml-3 flex items-center gap-2 rounded-md bg-fg/5 px-2.5 py-1 font-mono text-[11px] text-muted">
+                  <svg class="size-3 text-orange-400" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16l-1.5 16L12 21l-6.5-2Z" /></svg>
+                  card.html
+                </div>
+                <div class="ml-auto flex items-center gap-3 font-mono text-[11px] text-subtle">
+                  <span class="hidden items-center gap-1.5 sm:flex"><span class="size-1.5 animate-pulse rounded-full bg-emerald-400"></span><span id="compiler-status">Live</span></span>
+                  <button id="compiler-replay" class="rounded-md px-2 py-1 transition-colors hover:bg-fg/5 hover:text-fg">Replay</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr]">
+                <div class="relative border-b border-line lg:border-b-0 lg:border-r">
+                  <div class="pointer-events-none absolute bottom-3 right-3 z-10 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-[10px] text-zinc-400 backdrop-blur">click to edit</div>
+                  <div data-editor="compiler" class="h-[22rem] lg:h-[30rem]"></div>
+                </div>
+                <div class="grid min-w-0 grid-cols-1 grid-rows-[1fr_auto]">
+                  <div class="relative grid min-h-[18rem] place-items-center overflow-hidden bg-[radial-gradient(var(--line)_1px,transparent_1px)] bg-[length:16px_16px] p-8">
+                    <div id="compiler-preview" class="w-full max-w-sm"></div>
+                  </div>
+                  <div class="border-t border-line bg-[#0b0b10]">
+                    <div class="flex items-center justify-between px-4 pt-3 font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+                      <span>Generated CSS</span>
+                      <span id="compiler-meta" class="normal-case tracking-normal">0 rules</span>
+                    </div>
+                    <pre id="compiler-css" class="scrollbar-thin h-40 overflow-auto px-4 pb-4 pt-2 font-mono text-[11.5px] leading-relaxed text-zinc-300"></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-y border-line bg-surface/40 py-6">
+        <div class="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]">
+          <div class="flex w-max animate-marquee gap-12 whitespace-nowrap font-mono text-sm text-subtle hover:[animation-play-state:paused]" id="marquee"></div>
+        </div>
+      </section>
+
+      <section id="features" class="relative py-28 md:py-36">
+        <div class="mx-auto max-w-7xl px-5 md:px-8">
+          <div class="reveal mx-auto max-w-3xl text-center">
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-brand-400">Features</p>
+            <h2 class="mt-4 text-4xl font-semibold tracking-[-0.035em] text-balance md:text-6xl">The whole utility language, <span class="font-display font-normal italic text-muted">compiled on demand.</span></h2>
+            <p class="mt-5 text-lg text-muted text-pretty">Every card below is live. Drag, toggle and slide: each interaction writes classes the engine has never seen, and it compiles them in a fraction of a millisecond.</p>
+          </div>
+
+          <div class="mt-16 grid gap-4 md:grid-cols-6">
+            <article class="reveal group relative overflow-hidden rounded-3xl border border-line bg-surface p-7 md:col-span-4">
+              <div class="flex items-start justify-between gap-6">
+                <div>
+                  <h3 class="text-lg font-medium tracking-tight">Every variant you already know</h3>
+                  <p class="mt-2 max-w-md text-sm leading-relaxed text-muted">States, structure, media, containers, ARIA, data attributes and arbitrary selectors. Stack them in any order.</p>
+                </div>
+                <span class="hidden rounded-full border border-line px-3 py-1 font-mono text-[11px] text-subtle sm:block" id="variant-count">60+ variants</span>
+              </div>
+              <div class="mt-7 flex flex-wrap gap-2" id="variant-chips"></div>
+              <div class="mt-8 grid gap-4 sm:grid-cols-2">
+                <label class="group/toggle flex cursor-pointer items-center justify-between rounded-2xl border border-line bg-raised/60 p-4 transition-colors has-[:checked]:border-brand-500/50 has-[:checked]:bg-brand-500/10">
+                  <span>
+                    <span class="block text-sm font-medium">Notify me</span>
+                    <span class="font-mono text-[11px] text-subtle">peer-checked + has-[:checked]</span>
+                  </span>
+                  <input type="checkbox" class="peer sr-only" checked />
+                  <span class="relative h-6 w-11 rounded-full bg-fg/15 transition-colors after:absolute after:left-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:shadow after:transition-transform after:duration-300 peer-checked:bg-brand-500 peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-400"></span>
+                </label>
+                <button class="group/btn relative flex items-center justify-between overflow-hidden rounded-2xl border border-line bg-raised/60 p-4 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-strong active:translate-y-0 active:scale-[0.98]">
+                  <span>
+                    <span class="block text-sm font-medium">Hover, press, focus</span>
+                    <span class="font-mono text-[11px] text-subtle">group-hover/btn:translate-x-1</span>
+                  </span>
+                  <span class="grid size-9 place-items-center rounded-full bg-fg text-canvas transition-transform duration-300 group-hover/btn:translate-x-1 group-hover/btn:rotate-[-45deg]">
+                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  </span>
+                </button>
+              </div>
+            </article>
+
+            <article class="reveal relative overflow-hidden rounded-3xl border border-line bg-surface p-7 md:col-span-2">
+              <h3 class="text-lg font-medium tracking-tight">Live build stats</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">This page compiles itself. Numbers update every time the DOM changes.</p>
+              <dl class="mt-7 space-y-4 font-mono">
+                <div class="flex items-baseline justify-between border-b border-dashed border-line pb-3">
+                  <dt class="text-xs text-subtle">Classes found</dt>
+                  <dd class="text-2xl tabular-nums" data-stat="classes">0</dd>
+                </div>
+                <div class="flex items-baseline justify-between border-b border-dashed border-line pb-3">
+                  <dt class="text-xs text-subtle">CSS rules</dt>
+                  <dd class="text-2xl tabular-nums" data-stat="rules">0</dd>
+                </div>
+                <div class="flex items-baseline justify-between border-b border-dashed border-line pb-3">
+                  <dt class="text-xs text-subtle">Stylesheet</dt>
+                  <dd class="text-2xl tabular-nums"><span data-stat="kb">0</span><span class="text-sm text-subtle"> kB</span></dd>
+                </div>
+                <div class="flex items-baseline justify-between">
+                  <dt class="text-xs text-subtle">Incremental builds</dt>
+                  <dd class="text-2xl tabular-nums text-brand-400" data-stat="builds">0</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="reveal relative overflow-hidden rounded-3xl border border-line bg-surface p-7 md:col-span-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-medium tracking-tight">Container queries</h3>
+                <span class="rounded-full bg-fg/5 px-3 py-1 font-mono text-[11px] text-muted"><span id="cq-width">0</span>px · <span id="cq-label" class="text-brand-400">@sm</span></span>
+              </div>
+              <p class="mt-2 text-sm leading-relaxed text-muted">Drag the handle. The layout responds to its container, not the viewport.</p>
+              <div id="cq-frame" class="resizer relative mt-6 w-full min-w-[220px] max-w-full resize-x overflow-hidden rounded-2xl border border-line bg-raised/40 p-3">
+                <div class="@container">
+                  <div class="grid gap-2 @md:grid-cols-2 @xl:grid-cols-3">
+                    <div class="flex items-center gap-3 rounded-xl bg-surface p-3 shadow-sm">
+                      <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=96&h=96&fit=crop&q=70" alt="" class="size-9 rounded-full object-cover" loading="lazy" />
+                      <div class="min-w-0"><p class="truncate text-sm font-medium">Maya Chen</p><p class="truncate text-xs text-subtle">Design lead</p></div>
+                    </div>
+                    <div class="flex items-center gap-3 rounded-xl bg-surface p-3 shadow-sm">
+                      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=96&h=96&fit=crop&q=70" alt="" class="size-9 rounded-full object-cover" loading="lazy" />
+                      <div class="min-w-0"><p class="truncate text-sm font-medium">Leo Hart</p><p class="truncate text-xs text-subtle">Engineering</p></div>
+                    </div>
+                    <div class="flex items-center gap-3 rounded-xl bg-surface p-3 shadow-sm">
+                      <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=96&h=96&fit=crop&q=70" alt="" class="size-9 rounded-full object-cover" loading="lazy" />
+                      <div class="min-w-0"><p class="truncate text-sm font-medium">Ava Ruiz</p><p class="truncate text-xs text-subtle">Research</p></div>
+                    </div>
+                  </div>
+                </div>
+                <span class="pointer-events-none absolute bottom-1.5 right-1.5 grid size-5 place-items-center rounded-md bg-brand-500 text-white shadow-lg">
+                  <svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M8 4 4 8m12-4L4 16m16-4-8 8" /></svg>
+                </span>
+              </div>
+            </article>
+
+            <article class="reveal relative overflow-hidden rounded-3xl border border-line bg-surface p-7 md:col-span-3">
+              <h3 class="text-lg font-medium tracking-tight">Arbitrary values, compiled live</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">Every slider position is a brand new class. Brackets accept any CSS value, including <span class="font-mono text-[13px] text-fg">calc()</span>.</p>
+              <div class="mt-6 grid items-center gap-6 sm:grid-cols-[1fr_auto]">
+                <div class="space-y-4" id="arbitrary-controls">
+                  <label class="block">
+                    <span class="flex justify-between font-mono text-[11px] text-subtle"><span>rounded</span><span data-out="radius">24px</span></span>
+                    <input type="range" min="0" max="64" value="24" data-control="radius" class="mt-2 w-full accent-brand-500" />
+                  </label>
+                  <label class="block">
+                    <span class="flex justify-between font-mono text-[11px] text-subtle"><span>rotate</span><span data-out="rotate">12deg</span></span>
+                    <input type="range" min="-45" max="45" value="12" data-control="rotate" class="mt-2 w-full accent-brand-500" />
+                  </label>
+                  <label class="block">
+                    <span class="flex justify-between font-mono text-[11px] text-subtle"><span>hue</span><span data-out="hue">250</span></span>
+                    <input type="range" min="0" max="360" value="250" data-control="hue" class="mt-2 w-full accent-brand-500" />
+                  </label>
+                </div>
+                <div class="grid size-40 place-items-center justify-self-center">
+                  <div id="arbitrary-shape" class="size-28 shadow-2xl transition-all duration-150"></div>
+                </div>
+              </div>
+              <code id="arbitrary-class" class="mt-6 block truncate rounded-xl bg-[#0b0b10] px-4 py-3 font-mono text-[12px] text-brand-200"></code>
+            </article>
+
+            <article class="reveal relative overflow-hidden rounded-3xl border border-line bg-surface p-7 md:col-span-2">
+              <h3 class="text-lg font-medium tracking-tight">Opacity modifiers</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">Slash any color. Hex, palette or CSS variables.</p>
+              <div class="mt-6 flex h-24 items-end gap-1.5" id="opacity-bars"></div>
+              <input type="range" min="0" max="100" value="60" id="opacity-control" class="mt-5 w-full accent-brand-500" aria-label="Opacity" />
+              <code class="mt-3 block font-mono text-[12px] text-muted">bg-brand-500/<span id="opacity-value" class="text-fg">60</span></code>
+            </article>
+
+            <article class="reveal group/theme relative overflow-hidden rounded-3xl border border-line bg-surface p-7 md:col-span-2" data-mode="light" id="theme-demo">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-medium tracking-tight">Theme anything</h3>
+                <button id="theme-demo-toggle" class="rounded-full border border-line px-3 py-1 font-mono text-[11px] text-muted transition-colors hover:text-fg">toggle</button>
+              </div>
+              <p class="mt-2 text-sm leading-relaxed text-muted">Use <span class="font-mono text-[13px] text-fg">dark:</span> or any data attribute as a theme switch.</p>
+              <div class="mt-6 rounded-2xl border border-zinc-200 bg-white p-4 text-zinc-900 shadow-sm transition-colors duration-500 group-data-[mode=dark]/theme:border-zinc-800 group-data-[mode=dark]/theme:bg-zinc-950 group-data-[mode=dark]/theme:text-white">
+                <div class="flex items-center gap-3">
+                  <div class="size-10 rounded-xl bg-gradient-to-br from-amber-300 to-rose-400 transition-all duration-500 group-data-[mode=dark]/theme:from-indigo-400 group-data-[mode=dark]/theme:to-cyan-300"></div>
+                  <div>
+                    <p class="text-sm font-semibold">Weekly digest</p>
+                    <p class="text-xs text-zinc-500 group-data-[mode=dark]/theme:text-zinc-400">12 new updates</p>
+                  </div>
+                </div>
+                <div class="mt-4 h-1.5 overflow-hidden rounded-full bg-zinc-100 group-data-[mode=dark]/theme:bg-zinc-800"><div class="h-full w-2/3 rounded-full bg-zinc-900 transition-colors duration-500 group-data-[mode=dark]/theme:bg-white"></div></div>
+              </div>
+            </article>
+
+            <article class="reveal relative overflow-hidden rounded-3xl border border-line bg-surface p-7 md:col-span-2">
+              <h3 class="text-lg font-medium tracking-tight">Runtime or CLI</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">Prototype with one script tag. Ship a static stylesheet with the same engine.</p>
+              <div class="mt-6 space-y-2 font-mono text-[12px]">
+                <div class="flex items-center gap-3 rounded-xl border border-line bg-raised/60 px-3 py-2.5"><span class="rounded bg-emerald-400/15 px-1.5 py-0.5 text-[10px] text-emerald-400">CDN</span><span class="truncate text-muted">&lt;script src="…/mini-tailwind.min.js"&gt;</span></div>
+                <div class="flex items-center gap-3 rounded-xl border border-line bg-raised/60 px-3 py-2.5"><span class="rounded bg-sky-400/15 px-1.5 py-0.5 text-[10px] text-sky-400">CLI</span><span class="truncate text-muted">mini-tailwind build -o app.css</span></div>
+                <div class="flex items-center gap-3 rounded-xl border border-line bg-raised/60 px-3 py-2.5"><span class="rounded bg-brand-400/15 px-1.5 py-0.5 text-[10px] text-brand-300">API</span><span class="truncate text-muted">createEngine().generate(classes)</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="playground" class="relative border-t border-line bg-surface/30 py-28 md:py-36">
+        <div class="mx-auto max-w-7xl px-5 md:px-8">
+          <div class="reveal flex flex-col justify-between gap-8 md:flex-row md:items-end">
+            <div class="max-w-2xl">
+              <p class="font-mono text-xs uppercase tracking-[0.2em] text-brand-400">Playground</p>
+              <h2 class="mt-4 text-4xl font-semibold tracking-[-0.035em] text-balance md:text-6xl">Write markup. <span class="font-display font-normal italic text-muted">Watch it compile.</span></h2>
+              <p class="mt-5 text-lg text-muted">A real editor wired to the engine. Responsive previews run in an isolated frame, so <span class="font-mono text-base text-fg">md:</span> and <span class="font-mono text-base text-fg">lg:</span> behave exactly as they will in production.</p>
+            </div>
+            <div class="flex flex-wrap gap-2" id="presets" role="tablist" aria-label="Playground presets"></div>
+          </div>
+
+          <div class="reveal mt-12 overflow-hidden rounded-3xl border border-line bg-surface shadow-[0_30px_100px_-40px_rgb(0_0_0/0.5)]">
+            <div class="flex flex-wrap items-center gap-2 border-b border-line px-3 py-2.5">
+              <div class="flex rounded-full bg-fg/5 p-1 text-xs" role="tablist" aria-label="Output">
+                <button data-output="preview" class="rounded-full px-3 py-1.5 font-medium text-muted transition-colors aria-selected:bg-surface aria-selected:text-fg aria-selected:shadow-sm" aria-selected="true">Preview</button>
+                <button data-output="css" class="rounded-full px-3 py-1.5 font-medium text-muted transition-colors aria-selected:bg-surface aria-selected:text-fg aria-selected:shadow-sm" aria-selected="false">CSS</button>
+              </div>
+              <div class="mx-auto hidden items-center gap-1 rounded-full bg-fg/5 p-1 md:flex" id="devices">
+                <button data-device="375" class="grid size-7 place-items-center rounded-full text-muted transition-colors aria-pressed:bg-surface aria-pressed:text-fg aria-pressed:shadow-sm" aria-label="Mobile" aria-pressed="false"><svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2" /></svg></button>
+                <button data-device="768" class="grid size-7 place-items-center rounded-full text-muted transition-colors aria-pressed:bg-surface aria-pressed:text-fg aria-pressed:shadow-sm" aria-label="Tablet" aria-pressed="false"><svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2" /></svg></button>
+                <button data-device="100%" class="grid size-7 place-items-center rounded-full text-muted transition-colors aria-pressed:bg-surface aria-pressed:text-fg aria-pressed:shadow-sm" aria-label="Desktop" aria-pressed="true"><svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></svg></button>
+              </div>
+              <div class="ml-auto flex items-center gap-2 font-mono text-[11px] text-subtle">
+                <span id="playground-meta" class="hidden sm:inline">0 rules</span>
+                <button id="playground-share" class="rounded-full border border-line px-3 py-1.5 text-muted transition-colors hover:border-strong hover:text-fg">Share</button>
+                <button id="playground-copy" class="rounded-full bg-fg px-3 py-1.5 text-canvas transition-colors hover:bg-fg/85">Copy CSS</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2">
+              <div class="border-b border-line lg:border-b-0 lg:border-r">
+                <div data-editor="playground" class="h-[28rem] lg:h-[36rem]"></div>
+              </div>
+              <div class="relative h-[28rem] bg-[radial-gradient(var(--line)_1px,transparent_1px)] bg-[length:16px_16px] lg:h-[36rem]">
+                <div id="playground-preview-wrap" class="flex h-full justify-center overflow-hidden p-4">
+                  <iframe id="playground-frame" title="Playground preview" class="h-full w-full rounded-2xl border border-line bg-white shadow-xl transition-[width] duration-500" sandbox=""></iframe>
+                </div>
+                <pre id="playground-css" class="scrollbar-thin absolute inset-0 hidden overflow-auto bg-[#0b0b10] p-5 font-mono text-[12px] leading-relaxed text-zinc-300"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="explorer" class="relative py-28 md:py-36">
+        <div class="mx-auto max-w-7xl px-5 md:px-8">
+          <div class="reveal grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-[0.2em] text-brand-400">Utility explorer</p>
+              <h2 class="mt-4 text-4xl font-semibold tracking-[-0.035em] text-balance md:text-5xl">Look up any class. <span class="font-display font-normal italic text-muted">See the exact CSS.</span></h2>
+              <p class="mt-5 text-lg text-muted">Search the catalogue the engine knows about, or type any candidate, including variants and brackets, to see what it compiles to.</p>
+              <div class="mt-8 overflow-hidden rounded-2xl border border-line bg-[#0b0b10]">
+                <div class="flex items-center justify-between border-b border-white/5 px-4 py-2.5 font-mono text-[11px] text-zinc-500">
+                  <span id="explorer-selected" class="truncate text-zinc-300">p-4</span>
+                  <button id="explorer-copy" class="rounded px-2 py-0.5 transition-colors hover:bg-white/5 hover:text-zinc-200">copy</button>
+                </div>
+                <pre id="explorer-output" class="scrollbar-thin max-h-72 min-h-40 overflow-auto p-4 font-mono text-[12.5px] leading-relaxed text-zinc-300"></pre>
+              </div>
+            </div>
+            <div>
+              <div class="relative">
+                <svg class="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-subtle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+                <input id="explorer-search" type="search" placeholder="Try md:hover:bg-sky-500/50 or grid-cols-[1fr_2fr]" autocomplete="off" spellcheck="false" class="h-14 w-full rounded-2xl border border-line bg-surface pl-11 pr-4 font-mono text-sm outline-none transition-all placeholder:text-subtle focus:border-brand-500/60 focus:ring-4 focus:ring-brand-500/15" />
+              </div>
+              <div class="mt-4 flex flex-wrap gap-2" id="explorer-categories"></div>
+              <div class="scrollbar-thin mt-5 grid max-h-[26rem] grid-cols-2 gap-2 overflow-auto pr-1 sm:grid-cols-3" id="explorer-results"></div>
+              <p class="mt-4 font-mono text-[11px] text-subtle" id="explorer-count"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="palette" class="relative border-t border-line bg-surface/30 py-28 md:py-36">
+        <div class="mx-auto max-w-7xl px-5 md:px-8">
+          <div class="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div class="max-w-2xl">
+              <p class="font-mono text-xs uppercase tracking-[0.2em] text-brand-400">Color</p>
+              <h2 class="mt-4 text-4xl font-semibold tracking-[-0.035em] text-balance md:text-5xl">242 colors, <span class="font-display font-normal italic text-muted">one click away.</span></h2>
+              <p class="mt-5 text-lg text-muted">The complete palette, shade for shade. Click any swatch to copy its class.</p>
+            </div>
+            <div class="flex rounded-full bg-fg/5 p-1 font-mono text-xs" id="palette-mode" role="tablist" aria-label="Class prefix">
+              <button data-prefix="bg" class="rounded-full px-3 py-1.5 text-muted transition-colors aria-selected:bg-surface aria-selected:text-fg aria-selected:shadow-sm" aria-selected="true">bg-</button>
+              <button data-prefix="text" class="rounded-full px-3 py-1.5 text-muted transition-colors aria-selected:bg-surface aria-selected:text-fg aria-selected:shadow-sm" aria-selected="false">text-</button>
+              <button data-prefix="border" class="rounded-full px-3 py-1.5 text-muted transition-colors aria-selected:bg-surface aria-selected:text-fg aria-selected:shadow-sm" aria-selected="false">border-</button>
+              <button data-prefix="hex" class="rounded-full px-3 py-1.5 text-muted transition-colors aria-selected:bg-surface aria-selected:text-fg aria-selected:shadow-sm" aria-selected="false">hex</button>
+            </div>
+          </div>
+          <div class="reveal scrollbar-thin mt-12 overflow-x-auto pb-2">
+            <div class="min-w-[720px] space-y-1.5" id="palette-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="showcase" class="relative py-28 md:py-36">
+        <div class="mx-auto max-w-7xl px-5 md:px-8">
+          <div class="reveal mx-auto max-w-3xl text-center">
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-brand-400">Showcase</p>
+            <h2 class="mt-4 text-4xl font-semibold tracking-[-0.035em] text-balance md:text-6xl">Real interfaces, <span class="font-display font-normal italic text-muted">nothing but classes.</span></h2>
+            <p class="mt-5 text-lg text-muted">Every component here is plain HTML styled exclusively with Mini Tailwind utilities. Open your devtools and look.</p>
+          </div>
+
+          <div class="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <article class="reveal group relative overflow-hidden rounded-3xl lg:row-span-2">
+              <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1000&q=75&auto=format&fit=crop" alt="Mountain peaks rising above a sea of clouds at sunrise" class="absolute inset-0 size-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+              <div class="relative flex h-full min-h-[34rem] flex-col justify-between p-7 text-white">
+                <div class="flex items-center justify-between">
+                  <span class="rounded-full bg-white/15 px-3 py-1 text-xs font-medium backdrop-blur-md">Expedition</span>
+                  <button class="grid size-10 place-items-center rounded-full bg-white/15 backdrop-blur-md transition-colors hover:bg-white hover:text-rose-500" aria-label="Save">
+                    <svg class="size-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.2C.3 8.4 2.1 4 6.2 4c2.2 0 3.7 1.2 4.6 2.6h2.4C14.1 5.2 15.6 4 17.8 4 21.9 4 23.7 8.4 22 11.8 19.5 16.4 12 21 12 21Z" /></svg>
+                  </button>
+                </div>
+                <div>
+                  <p class="font-mono text-xs uppercase tracking-widest text-white/60">Dolomites, Italy</p>
+                  <h3 class="mt-2 font-display text-5xl leading-none">Above the clouds</h3>
+                  <p class="mt-3 max-w-xs text-sm text-white/70">Seven days of ridge walks, alpine huts and sunrise summits.</p>
+                  <div class="mt-6 flex items-center justify-between rounded-2xl bg-white/10 p-2 pl-4 backdrop-blur-xl">
+                    <p class="text-sm"><span class="text-xl font-semibold">$1,890</span> <span class="text-white/60">/ person</span></p>
+                    <a href="#showcase" class="rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-zinc-900 transition-transform hover:scale-[1.03] active:scale-95">Reserve</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="reveal group overflow-hidden rounded-3xl border border-line bg-surface">
+              <div class="relative aspect-[4/3] overflow-hidden bg-[#f4e9e4]">
+                <img src="https://images.unsplash.com/photo-1560343090-f0409e92791a?w=800&q=75&auto=format&fit=crop" alt="Teal suede brogue balanced on two peaches" class="size-full object-cover transition-transform duration-700 group-hover:rotate-[-3deg] group-hover:scale-110" loading="lazy" />
+                <span class="absolute left-4 top-4 rounded-full bg-zinc-900 px-2.5 py-1 text-[11px] font-semibold text-white">-20%</span>
+              </div>
+              <div class="p-5">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 class="font-semibold tracking-tight">Juniper Brogue</h3>
+                    <p class="text-sm text-subtle">Handmade suede oxford</p>
+                  </div>
+                  <p class="text-right font-semibold">$128 <span class="block text-xs font-normal text-subtle line-through">$160</span></p>
+                </div>
+                <div class="mt-4 flex gap-2">
+                  <button class="size-6 rounded-full bg-teal-600 ring-2 ring-teal-600 ring-offset-2 ring-offset-surface" aria-label="Teal"></button>
+                  <button class="size-6 rounded-full bg-amber-700 transition-all hover:ring-2 hover:ring-amber-700 hover:ring-offset-2 hover:ring-offset-surface" aria-label="Tan"></button>
+                  <button class="size-6 rounded-full bg-zinc-800 transition-all hover:ring-2 hover:ring-zinc-500 hover:ring-offset-2 hover:ring-offset-surface" aria-label="Charcoal"></button>
+                </div>
+              </div>
+            </article>
+
+            <article class="reveal rounded-3xl border border-line bg-surface p-6">
+              <div class="flex items-center justify-between">
+                <h3 class="font-semibold tracking-tight">Team</h3>
+                <span class="flex items-center gap-1.5 text-xs text-emerald-500"><span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex size-2 rounded-full bg-emerald-500"></span></span>4 online</span>
+              </div>
+              <ul class="mt-5 divide-y divide-line">
+                <li class="flex items-center gap-3 py-3 first:pt-0">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=96&h=96&fit=crop&q=70" alt="" class="size-10 rounded-full object-cover" loading="lazy" />
+                  <div class="min-w-0 flex-1"><p class="truncate text-sm font-medium">Daniel Okafor</p><p class="truncate text-xs text-subtle">Staff engineer</p></div>
+                  <span class="rounded-full bg-brand-500/10 px-2 py-0.5 text-[11px] font-medium text-brand-400">Owner</span>
+                </li>
+                <li class="flex items-center gap-3 py-3">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&h=96&fit=crop&q=70" alt="" class="size-10 rounded-full object-cover" loading="lazy" />
+                  <div class="min-w-0 flex-1"><p class="truncate text-sm font-medium">Sofia Lindqvist</p><p class="truncate text-xs text-subtle">Product designer</p></div>
+                  <span class="rounded-full bg-fg/5 px-2 py-0.5 text-[11px] font-medium text-muted">Editor</span>
+                </li>
+                <li class="flex items-center gap-3 py-3 last:pb-0">
+                  <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=96&h=96&fit=crop&q=70" alt="" class="size-10 rounded-full object-cover" loading="lazy" />
+                  <div class="min-w-0 flex-1"><p class="truncate text-sm font-medium">Marcus Bell</p><p class="truncate text-xs text-subtle">Developer advocate</p></div>
+                  <span class="rounded-full bg-fg/5 px-2 py-0.5 text-[11px] font-medium text-muted">Viewer</span>
+                </li>
+              </ul>
+              <button class="mt-5 w-full rounded-xl border border-dashed border-strong py-2.5 text-sm text-muted transition-colors hover:border-brand-500 hover:bg-brand-500/5 hover:text-brand-400">+ Invite teammate</button>
+            </article>
+
+            <article class="reveal group overflow-hidden rounded-3xl border border-line bg-surface md:col-span-2 lg:col-span-1">
+              <div class="relative aspect-video overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900&q=75&auto=format&fit=crop" alt="Laptop with code editor open on a wooden desk" class="size-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+              </div>
+              <div class="p-6">
+                <div class="flex items-center gap-2 text-xs text-subtle"><span class="font-medium text-brand-400">Engineering</span><span>·</span><time>8 min read</time></div>
+                <h3 class="mt-2 text-lg font-semibold leading-snug tracking-tight transition-colors group-hover:text-brand-400">How a JIT engine decides the order of your CSS</h3>
+                <p class="mt-2 line-clamp-2 text-sm text-muted">Variant bitmasks, media ranks and registration order: the three keys that keep md:p-8 winning over p-4 every single time.</p>
+              </div>
+            </article>
+
+            <article class="reveal overflow-hidden rounded-3xl border border-line bg-surface p-6">
+              <div class="flex items-center gap-4">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&h=200&fit=crop&q=70" alt="Over-ear headphones" class="size-16 rounded-2xl object-cover" loading="lazy" />
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-sm font-semibold">Nocturne Sessions</p>
+                  <p class="truncate text-xs text-subtle">Ambient Works, Vol. 2</p>
+                </div>
+                <button class="grid size-11 place-items-center rounded-full bg-fg text-canvas transition-transform hover:scale-105 active:scale-95" aria-label="Pause">
+                  <svg class="size-4" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+                </button>
+              </div>
+              <div class="mt-5 flex h-10 items-end gap-[3px]" id="waveform"></div>
+              <div class="mt-2 flex justify-between font-mono text-[11px] text-subtle tabular-nums"><span>1:24</span><span>3:58</span></div>
+            </article>
+
+            <article class="reveal relative overflow-hidden rounded-3xl border border-line bg-surface p-6">
+              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=75&auto=format&fit=crop" alt="Minimal wristwatch on a white surface" class="absolute -right-10 -top-10 size-44 rotate-12 rounded-full object-cover opacity-90 shadow-2xl" loading="lazy" />
+              <p class="relative font-mono text-xs uppercase tracking-widest text-subtle">Order #4821</p>
+              <h3 class="relative mt-2 max-w-[60%] text-lg font-semibold tracking-tight">Your watch is on its way</h3>
+              <ol class="relative mt-6 space-y-4 border-l border-line pl-5">
+                <li class="relative before:absolute before:-left-[25px] before:top-1 before:size-2.5 before:rounded-full before:bg-emerald-500 before:ring-4 before:ring-emerald-500/20"><p class="text-sm font-medium">Shipped</p><p class="text-xs text-subtle">Nov 24, 09:12</p></li>
+                <li class="relative before:absolute before:-left-[25px] before:top-1 before:size-2.5 before:rounded-full before:bg-brand-500 before:ring-4 before:ring-brand-500/20"><p class="text-sm font-medium">Out for delivery</p><p class="text-xs text-subtle">Expected today</p></li>
+                <li class="relative text-subtle before:absolute before:-left-[25px] before:top-1 before:size-2.5 before:rounded-full before:bg-fg/15"><p class="text-sm">Delivered</p></li>
+              </ol>
+            </article>
+
+            <article class="reveal group grid overflow-hidden rounded-3xl border border-line bg-surface sm:grid-cols-2 md:col-span-2">
+              <div class="relative min-h-56 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900&q=75&auto=format&fit=crop" alt="Bright living room with a yellow armchair and framed print" class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+              </div>
+              <form class="flex flex-col justify-center p-7" onsubmit="return false">
+                <p class="font-mono text-xs uppercase tracking-widest text-subtle">Newsletter</p>
+                <h3 class="mt-2 font-display text-4xl leading-none">The Studio Letter</h3>
+                <p class="mt-3 text-sm leading-relaxed text-muted">Interiors, objects and the people who make them. One thoughtful email, every Sunday.</p>
+                <div class="mt-6 flex rounded-2xl border border-line bg-raised/60 p-1.5 transition-all focus-within:border-brand-500/60 focus-within:ring-4 focus-within:ring-brand-500/15">
+                  <input type="email" required placeholder="you@studio.com" aria-label="Email address" class="min-w-0 flex-1 bg-transparent px-3 text-sm outline-none placeholder:text-subtle" />
+                  <button class="rounded-xl bg-fg px-4 py-2.5 text-sm font-medium text-canvas transition-colors hover:bg-fg/85">Subscribe</button>
+                </div>
+                <p class="mt-3 text-xs text-subtle">Join 18,000 readers. Unsubscribe anytime.</p>
+              </form>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="install" class="relative border-t border-line bg-surface/30 py-28 md:py-36">
+        <div class="mx-auto grid max-w-7xl gap-14 px-5 md:px-8 lg:grid-cols-[0.8fr_1.2fr]">
+          <div class="reveal">
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-brand-400">Get started</p>
+            <h2 class="mt-4 text-4xl font-semibold tracking-[-0.035em] text-balance md:text-5xl">Up and running <span class="font-display font-normal italic text-muted">in under a minute.</span></h2>
+            <p class="mt-5 text-lg text-muted">Pick the path that fits. All of them run the exact same engine, so a prototype built with the script tag compiles identically with the CLI.</p>
+            <ol class="mt-10 space-y-6">
+              <li class="flex gap-4"><span class="grid size-8 shrink-0 place-items-center rounded-full border border-line font-mono text-xs text-muted">1</span><div><p class="font-medium">Add the engine</p><p class="mt-1 text-sm text-muted">A script tag for prototypes, or the npm package for builds.</p></div></li>
+              <li class="flex gap-4"><span class="grid size-8 shrink-0 place-items-center rounded-full border border-line font-mono text-xs text-muted">2</span><div><p class="font-medium">Write utility classes</p><p class="mt-1 text-sm text-muted">Tailwind syntax, variants, arbitrary values and modifiers.</p></div></li>
+              <li class="flex gap-4"><span class="grid size-8 shrink-0 place-items-center rounded-full border border-line font-mono text-xs text-muted">3</span><div><p class="font-medium">Ship</p><p class="mt-1 text-sm text-muted">Only the CSS you used. Nothing else.</p></div></li>
+            </ol>
+          </div>
+          <div class="reveal overflow-hidden rounded-3xl border border-line bg-[#0b0b10] shadow-2xl">
+            <div class="flex gap-1 overflow-x-auto border-b border-white/5 p-2" id="install-tabs" role="tablist"></div>
+            <div class="relative">
+              <button id="install-copy" class="absolute right-3 top-3 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-[11px] text-zinc-400 transition-colors hover:bg-white/10 hover:text-white">copy</button>
+              <pre id="install-code" class="scrollbar-thin min-h-[22rem] overflow-auto p-6 pr-20 font-mono text-[13px] leading-relaxed text-zinc-300"></pre>
+            </div>
+            <p id="install-note" class="border-t border-white/5 px-6 py-4 text-sm text-zinc-500"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="py-28 md:py-36">
+        <div class="mx-auto max-w-3xl px-5 md:px-8">
+          <h2 class="reveal text-center text-4xl font-semibold tracking-[-0.035em] md:text-5xl">Questions, <span class="font-display font-normal italic text-muted">answered.</span></h2>
+          <div class="reveal mt-12 divide-y divide-line border-y border-line" id="faq-list"></div>
+        </div>
+      </section>
+
+      <section class="px-5 pb-28 md:px-8">
+        <div class="noise reveal relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-line bg-surface px-6 py-20 text-center md:py-28">
+          <div class="grid-backdrop pointer-events-none absolute inset-0"></div>
+          <div class="pointer-events-none absolute left-1/2 top-full h-[30rem] w-[60rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-500/30 blur-[120px]"></div>
+          <h2 class="relative mx-auto max-w-3xl text-4xl font-semibold tracking-[-0.04em] text-balance md:text-7xl">Stop configuring. <span class="font-display font-normal italic">Start shipping.</span></h2>
+          <p class="relative mx-auto mt-6 max-w-xl text-lg text-muted">One line of HTML gives you the entire utility language.</p>
+          <div class="relative mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a href="#install" class="inline-flex h-12 items-center rounded-full bg-fg px-7 font-medium text-canvas transition-colors hover:bg-fg/85">Read the docs</a>
+            <a href="https://github.com/therajarshichakraborty/Mini-TailwindCSS" target="_blank" rel="noopener" class="inline-flex h-12 items-center gap-2 rounded-full border border-line bg-canvas/50 px-7 font-medium backdrop-blur transition-colors hover:border-strong">
+              <svg class="size-4" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 .2Z" /></svg>
+              Star on GitHub
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-line">
+      <div class="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-10 text-sm text-subtle md:flex-row md:items-center md:justify-between md:px-8">
+        <p>Built by Rajarshi Chakraborty. Styled entirely by Mini Tailwind. MIT licensed.</p>
+        <div class="flex gap-6">
+          <a href="https://www.npmjs.com/package/mini-tailwind-cli" target="_blank" rel="noopener" class="transition-colors hover:text-fg">npm</a>
+          <a href="https://github.com/therajarshichakraborty/Mini-TailwindCSS" target="_blank" rel="noopener" class="transition-colors hover:text-fg">GitHub</a>
+          <a href="https://github.com/therajarshichakraborty/Mini-TailwindCSS/blob/main/CHANGELOG.md" target="_blank" rel="noopener" class="transition-colors hover:text-fg">Changelog</a>
+          <a href="#top" class="transition-colors hover:text-fg">Back to top</a>
+        </div>
+      </div>
+    </footer>
+
+    <dialog id="command" class="m-0 h-full max-h-none w-full max-w-none bg-transparent p-4 backdrop:bg-black/50 backdrop:backdrop-blur-sm open:flex open:items-start open:justify-center">
+      <div class="mt-[12vh] w-full max-w-xl overflow-hidden rounded-2xl border border-strong bg-surface text-fg shadow-[0_40px_120px_-20px_rgb(0_0_0/0.7)]">
+        <div class="flex items-center gap-3 border-b border-line px-4">
+          <svg class="size-4 text-subtle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <input id="command-input" class="h-14 flex-1 bg-transparent text-[15px] outline-none placeholder:text-subtle" placeholder="Jump to a section or search utilities" autocomplete="off" spellcheck="false" />
+          <kbd class="rounded-md border border-line px-1.5 py-0.5 font-mono text-[10px] text-subtle">ESC</kbd>
+        </div>
+        <ul id="command-results" class="scrollbar-thin max-h-[22rem] overflow-auto p-2" role="listbox"></ul>
+        <div class="flex items-center gap-4 border-t border-line px-4 py-2.5 font-mono text-[10px] text-subtle">
+          <span><kbd class="text-muted">↑↓</kbd> navigate</span><span><kbd class="text-muted">↵</kbd> select</span><span class="ml-auto">Utilities are copied to your clipboard</span>
+        </div>
+      </div>
+    </dialog>
+
+    <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 z-[60] flex -translate-x-1/2 translate-y-4 items-center gap-2 rounded-full border border-strong bg-surface/90 px-4 py-2.5 text-sm opacity-0 shadow-2xl backdrop-blur-xl transition-all duration-300 data-[visible]:translate-y-0 data-[visible]:opacity-100">
+      <svg class="size-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7" /></svg>
+      <span id="toast-text">Copied</span>
+    </div>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
