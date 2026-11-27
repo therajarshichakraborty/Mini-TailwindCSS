@@ -224,7 +224,7 @@ export default {
         surface: "var(--surface)",
       },
       spacing: { 18: "4.5rem" },
-      fontFamily: { display: '"Instrument Serif", serif' },
+      fontFamily: { display: '"Bricolage Grotesque", sans-serif' },
       animation: { marquee: "marquee 30s linear infinite" },
       keyframes: {
         marquee: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } },
