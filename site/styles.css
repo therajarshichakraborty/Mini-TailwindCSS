@@ -1,0 +1,111 @@
+:root {
+  --canvas: #fbfbfc;
+  --surface: #ffffff;
+  --raised: #f4f4f6;
+  --fg: #0b0b0f;
+  --muted: #52525b;
+  --subtle: #8a8a94;
+  --line: rgb(11 11 15 / 0.08);
+  --line-strong: rgb(11 11 15 / 0.16);
+  --glow: rgb(116 96 250 / 0.16);
+  --grid: rgb(11 11 15 / 0.05);
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: #07070a;
+  --surface: #0d0d11;
+  --raised: #15151b;
+  --fg: #f5f5f7;
+  --muted: #a1a1aa;
+  --subtle: #6b6b76;
+  --line: rgb(255 255 255 / 0.07);
+  --line-strong: rgb(255 255 255 / 0.14);
+  --glow: rgb(116 96 250 / 0.28);
+  --grid: rgb(255 255 255 / 0.045);
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+html:not([data-mini-tailwind-ready]) body {
+  opacity: 0;
+}
+
+body {
+  transition: opacity 0.4s ease;
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: rgb(116 96 250 / 0.35);
+}
+
+.grid-backdrop {
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+
+.spotlight {
+  background: radial-gradient(600px circle at var(--x, 50%) var(--y, 0%), var(--glow), transparent 45%);
+}
+
+.noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.code-area {
+  tab-size: 2;
+  caret-color: #aba5ff;
+}
+
+.resizer::-webkit-resizer {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
