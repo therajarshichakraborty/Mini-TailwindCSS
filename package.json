@@ -1,33 +1,71 @@
 {
   "name": "@chakrabortyrajarshi2005/chai-tailwind-css",
-  "version": "1.0.1",
-  "description": "A lightweight utility-class CSS engine. Write chai- classes, get real CSS.",
+  "version": "2.0.0",
+  "description": "A Tailwind-compatible, just-in-time utility CSS engine that runs in the browser with one script tag or at build time with a zero-dependency CLI.",
   "type": "module",
+  "main": "./dist/chai.cjs",
+  "module": "./src/index.js",
+  "browser": "./dist/chai.min.js",
+  "unpkg": "./dist/chai.min.js",
+  "jsdelivr": "./dist/chai.min.js",
+  "exports": {
+    ".": {
+      "import": "./src/index.js",
+      "require": "./dist/chai.cjs"
+    },
+    "./runtime": "./src/runtime/index.js",
+    "./cdn": "./dist/chai.min.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "chai": "./bin/chai.js"
+  },
   "files": [
+    "bin/",
     "src/",
     "dist/",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
-  "keywords": [
-    "css",
-    "utility",
-    "tailwind",
-    "classnames",
-    "styling"
+  "sideEffects": [
+    "./src/runtime/index.js",
+    "./dist/*.js"
   ],
-  "author": "Rajarshi Chakraborty",
   "scripts": {
     "dev": "vite",
+    "build": "rollup -c",
+    "build:site": "npm run build && vite build",
     "preview": "vite preview",
-    "build": "rollup -c"
+    "test": "node --test test/",
+    "prepublishOnly": "npm test && npm run build"
   },
-  "devDependencies": {
-    "rollup": "^4.60.0",
-    "vite": "^8.0.1"
-  },
+  "keywords": [
+    "css",
+    "tailwind",
+    "tailwindcss",
+    "utility-first",
+    "jit",
+    "atomic-css",
+    "css-in-js",
+    "design-system",
+    "runtime"
+  ],
+  "author": "Rajarshi Chakraborty",
   "license": "MIT",
+  "homepage": "https://github.com/therajarshichakraborty/Mini-TailwindCSS#readme",
+  "bugs": {
+    "url": "https://github.com/therajarshichakraborty/Mini-TailwindCSS/issues"
+  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/chakrabortyrajarshi2005/Mini-TailwindCSS"
+    "url": "git+https://github.com/therajarshichakraborty/Mini-TailwindCSS.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@rollup/plugin-terser": "^0.4.4",
+    "rollup": "^4.60.0",
+    "vite": "^8.0.1"
   }
 }
