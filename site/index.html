@@ -1,40 +1,33 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mini Tailwind: Tailwind syntax, zero build step</title>
     <meta name="description" content="Mini Tailwind is a Tailwind-compatible just-in-time CSS engine. Use one script tag in the browser or compile static CSS with a zero-dependency CLI." />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#ffffff" />
     <meta property="og:title" content="Mini Tailwind" />
     <meta property="og:description" content="Tailwind syntax. Zero build step. A just-in-time utility CSS engine in 24 kB." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://raw.githubusercontent.com/therajarshichakraborty/Mini-TailwindCSS/main/.github/assets/hero.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://images.unsplash.com" />
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./styles.css" />
-    <script>
-      try {
-        const stored = localStorage.getItem("mt-theme");
-        if (stored === "light") document.documentElement.classList.remove("dark");
-      } catch {}
-    </script>
     <noscript><style>html body { opacity: 1 }</style></noscript>
   </head>
   <body class="bg-canvas text-fg font-sans antialiased overflow-x-hidden">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-fg focus:px-4 focus:py-2 focus:text-canvas">Skip to content</a>
 
-    <header id="nav" class="fixed inset-x-0 top-0 z-50 transition-all duration-500 data-[scrolled]:bg-canvas/80 data-[scrolled]:backdrop-blur-xl data-[scrolled]:backdrop-saturate-150 data-[scrolled]:shadow-[0_1px_0_var(--line)]">
+    <header id="nav" class="absolute inset-x-0 top-0 z-50">
       <div class="mx-auto flex h-16 max-w-7xl items-center gap-6 px-5 md:px-8">
         <a href="#top" class="group flex items-center gap-2.5 font-medium tracking-tight" aria-label="Mini Tailwind home">
-          <span class="relative grid size-8 place-items-center rounded-[10px] bg-fg shadow-[0_0_0_1px_var(--line-strong)_inset] transition-transform duration-500 group-hover:rotate-[-6deg]">
-            <svg viewBox="0 0 24 24" class="size-[18px] text-canvas" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 15c2.5-5 5.5-5 8 0s5.5 5 8 0" /><path d="M4 9c2.5-5 5.5-5 8 0s5.5 5 8 0" opacity=".55" /></svg>
-          </span>
-          <span class="text-[15px]">Mini Tailwind</span>
+          <svg viewBox="0 0 32 32" class="size-8 drop-shadow-[0_1px_1px_rgb(0_0_0/0.12)] transition-transform duration-500 group-hover:-rotate-6" aria-hidden="true"><defs><linearGradient id="nav-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2b2b" /><stop offset="1" stop-color="#050505" /></linearGradient><linearGradient id="nav-edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22" /><stop offset=".5" stop-color="#fff" stop-opacity=".04" /></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#nav-face)" /><rect x=".5" y=".5" width="31" height="31" rx="8.5" fill="none" stroke="url(#nav-edge)" /><path d="M9.5 21.5V11l6.5 7.25L22.5 11v10.5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <span class="text-[15px] font-semibold tracking-[-0.02em]">Mini Tailwind</span>
           <span class="hidden rounded-full border border-line px-2 py-0.5 font-mono text-[10px] text-muted sm:inline-block">v2.0</span>
         </a>
 
@@ -52,10 +45,6 @@
             <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
             <span class="pr-6">Search utilities</span>
             <kbd class="rounded-full border border-line bg-raised px-2 py-0.5 font-mono text-[11px] text-muted">Ctrl K</kbd>
-          </button>
-          <button id="theme-toggle" class="grid size-9 place-items-center rounded-full border border-line text-muted transition-colors hover:border-strong hover:text-fg" aria-label="Toggle color theme">
-            <svg class="hidden size-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
-            <svg class="block size-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" /></svg>
           </button>
           <a href="https://github.com/therajarshichakraborty/Mini-TailwindCSS" target="_blank" rel="noopener" class="grid size-9 place-items-center rounded-full border border-line text-muted transition-colors hover:border-strong hover:text-fg" aria-label="GitHub repository">
             <svg class="size-4" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" /></svg>
@@ -120,8 +109,8 @@
           </dl>
 
           <div class="animate-rise relative mx-auto mt-20 max-w-6xl [animation-delay:420ms]">
-            <div id="compiler" class="overflow-hidden rounded-[20px] bg-surface ring-1 ring-line shadow-[0_1px_1px_rgb(0_0_0/0.04),0_24px_80px_-32px_rgb(0_0_0/0.45)]">
-              <div class="flex h-11 items-center gap-3 border-b border-line bg-raised/50 px-4">
+            <div id="compiler" class="overflow-hidden rounded-[20px] bg-surface ring-1 ring-line shadow-[0_1px_2px_rgb(0_0_0/0.04),0_32px_80px_-40px_rgb(0_0_0/0.28)]">
+              <div class="flex h-11 items-center gap-3 border-b border-line bg-[#fafafa] px-4">
                 <div class="flex gap-1.5">
                   <span class="size-3 rounded-full bg-fg/15"></span>
                   <span class="size-3 rounded-full bg-fg/15"></span>
@@ -138,19 +127,19 @@
               </div>
               <div class="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr]">
                 <div class="relative border-b border-line lg:border-b-0 lg:border-r">
-                  <div class="pointer-events-none absolute bottom-3 right-3 z-10 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-[10px] text-zinc-400 backdrop-blur">click to edit</div>
+                  <div class="pointer-events-none absolute bottom-3 right-3 z-10 rounded-full border border-line bg-white px-2.5 py-1 font-mono text-[10px] text-subtle shadow-sm">click to edit</div>
                   <div data-editor="compiler" class="h-[22rem] lg:h-[30rem]"></div>
                 </div>
                 <div class="grid min-w-0 grid-cols-1 grid-rows-[1fr_auto]">
-                  <div class="relative grid min-h-[18rem] place-items-center overflow-hidden bg-raised/40 p-8">
+                  <div class="relative grid min-h-[18rem] place-items-center overflow-hidden bg-white p-8">
                     <div id="compiler-preview" class="w-full max-w-sm"></div>
                   </div>
-                  <div class="border-t border-line bg-[#101010]">
+                  <div class="border-t border-line bg-[#fafafa]">
                     <div class="flex items-center justify-between px-4 pt-3 font-mono text-[10px] uppercase tracking-widest text-zinc-500">
                       <span>Generated CSS</span>
                       <span id="compiler-meta" class="normal-case tracking-normal">0 rules</span>
                     </div>
-                    <pre id="compiler-css" class="scrollbar-thin h-40 overflow-auto px-4 pb-4 pt-2 font-mono text-[11.5px] leading-relaxed text-zinc-400"></pre>
+                    <pre id="compiler-css" class="scrollbar-thin h-40 overflow-auto px-4 pb-4 pt-2 font-mono text-[11.5px] leading-relaxed text-zinc-700"></pre>
                   </div>
                 </div>
               </div>
@@ -278,7 +267,7 @@
                   <div id="arbitrary-shape" class="transition-all duration-150"></div>
                 </div>
               </div>
-              <code id="arbitrary-class" class="mt-6 block truncate rounded-xl bg-[#101010] px-4 py-3 font-mono text-[12px] text-mint"></code>
+              <code id="arbitrary-class" class="mt-6 block truncate rounded-xl border border-line bg-[#fafafa] px-4 py-3 font-mono text-[12px] text-emerald-700"></code>
             </article>
 
             <article class="reveal relative overflow-hidden rounded-3xl border border-line bg-surface p-7 md:col-span-2">
@@ -331,7 +320,7 @@
             <div class="flex flex-wrap gap-2" id="presets" role="tablist" aria-label="Playground presets"></div>
           </div>
 
-          <div class="reveal mt-12 overflow-hidden rounded-3xl border border-line bg-surface shadow-[0_24px_80px_-40px_rgb(0_0_0/0.4)]">
+          <div class="reveal mt-12 overflow-hidden rounded-3xl border border-line bg-surface shadow-[0_32px_80px_-40px_rgb(0_0_0/0.22)]">
             <div class="flex flex-wrap items-center gap-2 border-b border-line px-3 py-2.5">
               <div class="flex rounded-full bg-fg/5 p-1 text-xs" role="tablist" aria-label="Output">
                 <button data-output="preview" class="rounded-full px-3 py-1.5 font-medium text-muted transition-colors aria-selected:bg-surface aria-selected:text-fg aria-selected:shadow-sm aria-selected:ring-1 aria-selected:ring-line" aria-selected="true">Preview</button>
@@ -352,11 +341,11 @@
               <div class="border-b border-line lg:border-b-0 lg:border-r">
                 <div data-editor="playground" class="h-[28rem] lg:h-[36rem]"></div>
               </div>
-              <div class="relative h-[28rem] bg-raised/40 lg:h-[36rem]">
+              <div class="relative h-[28rem] bg-white lg:h-[36rem]">
                 <div id="playground-preview-wrap" class="flex h-full justify-center overflow-hidden p-4">
                   <iframe id="playground-frame" title="Playground preview" class="h-full w-full rounded-2xl border border-line bg-white shadow-sm transition-[width] duration-500" sandbox=""></iframe>
                 </div>
-                <pre id="playground-css" class="scrollbar-thin absolute inset-0 hidden overflow-auto bg-[#101010] p-5 font-mono text-[12px] leading-relaxed text-zinc-300"></pre>
+                <pre id="playground-css" class="scrollbar-thin absolute inset-0 hidden overflow-auto bg-white p-5 font-mono text-[12px] leading-relaxed text-zinc-700"></pre>
               </div>
             </div>
           </div>
@@ -370,12 +359,12 @@
               <p class="font-mono text-xs uppercase tracking-[0.2em] text-subtle">Utility explorer</p>
               <h2 class="mt-4 text-4xl font-semibold tracking-[-0.035em] text-balance md:text-5xl">Look up any class. <span class="font-display font-normal italic text-muted">See the exact CSS.</span></h2>
               <p class="mt-5 text-lg text-muted">Search the catalogue the engine knows about, or type any candidate, including variants and brackets, to see what it compiles to.</p>
-              <div class="mt-8 overflow-hidden rounded-2xl border border-line bg-[#101010]">
-                <div class="flex items-center justify-between border-b border-white/5 px-4 py-2.5 font-mono text-[11px] text-zinc-500">
-                  <span id="explorer-selected" class="truncate text-zinc-300">p-4</span>
-                  <button id="explorer-copy" class="rounded px-2 py-0.5 transition-colors hover:bg-white/5 hover:text-zinc-200">copy</button>
+              <div class="mt-8 overflow-hidden rounded-2xl border border-line bg-[#fafafa]">
+                <div class="flex items-center justify-between border-b border-line px-4 py-2.5 font-mono text-[11px] text-subtle">
+                  <span id="explorer-selected" class="truncate text-fg">p-4</span>
+                  <button id="explorer-copy" class="rounded px-2 py-0.5 transition-colors hover:bg-fg/5 hover:text-fg">copy</button>
                 </div>
-                <pre id="explorer-output" class="scrollbar-thin max-h-72 min-h-40 overflow-auto p-4 font-mono text-[12.5px] leading-relaxed text-zinc-300"></pre>
+                <pre id="explorer-output" class="scrollbar-thin max-h-72 min-h-40 overflow-auto p-4 font-mono text-[12.5px] leading-relaxed text-zinc-700"></pre>
               </div>
             </div>
             <div>
@@ -557,13 +546,13 @@
               <li class="flex gap-4"><span class="grid size-8 shrink-0 place-items-center rounded-full border border-line font-mono text-xs text-muted">3</span><div><p class="font-medium">Ship</p><p class="mt-1 text-sm text-muted">Only the CSS you used. Nothing else.</p></div></li>
             </ol>
           </div>
-          <div class="reveal overflow-hidden rounded-3xl border border-line bg-[#101010] shadow-[0_24px_80px_-40px_rgb(0_0_0/0.5)]">
-            <div class="flex gap-1 overflow-x-auto border-b border-white/5 p-2" id="install-tabs" role="tablist"></div>
+          <div class="reveal overflow-hidden rounded-3xl border border-line bg-[#fafafa] shadow-[0_32px_80px_-40px_rgb(0_0_0/0.22)]">
+            <div class="flex gap-1 overflow-x-auto border-b border-line p-2" id="install-tabs" role="tablist"></div>
             <div class="relative">
-              <button id="install-copy" class="absolute right-3 top-3 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-[11px] text-zinc-400 transition-colors hover:bg-white/10 hover:text-white">copy</button>
-              <pre id="install-code" class="scrollbar-thin min-h-[22rem] overflow-auto p-6 pr-20 font-mono text-[13px] leading-relaxed text-zinc-300"></pre>
+              <button id="install-copy" class="absolute right-3 top-3 rounded-lg border border-line bg-white px-2.5 py-1 font-mono text-[11px] text-muted shadow-sm transition-colors hover:text-fg">copy</button>
+              <pre id="install-code" class="scrollbar-thin min-h-[22rem] overflow-auto bg-white p-6 pr-20 font-mono text-[13px] leading-relaxed text-zinc-700"></pre>
             </div>
-            <p id="install-note" class="border-t border-white/5 px-6 py-4 text-sm text-zinc-500"></p>
+            <p id="install-note" class="border-t border-line px-6 py-4 text-sm text-muted"></p>
           </div>
         </div>
       </section>
