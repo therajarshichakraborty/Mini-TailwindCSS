@@ -1,3 +1,4 @@
+import { splitTopLevel } from "./escape.js";
 import { decodeArbitrary } from "./values.js";
 
 const pseudoElements = [
@@ -192,7 +193,7 @@ export function createVariants(config) {
 
     const scopeClass = groupName ? `${scope}\\/${groupName}` : scope;
     const inner = isBracketed(body) ? arbitrarySelector(body) : selectorOf(body);
-    if (!inner || inner.includes(",") || inner.includes("::")) return null;
+    if (!inner || splitTopLevel(inner, ",").length > 1 || inner.includes("::")) return null;
     const target = inner.replace(/&/g, scopeClass);
     return {
       selector: combinator === " " ? `:where(${target}) &` : `:where(${target}) ~ &`,

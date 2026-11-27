@@ -66,3 +66,7 @@ test("custom selector dark mode", () => {
 test("unknown variants invalidate the candidate", () => {
   assert.equal(rule("wat:p-4"), "");
 });
+
+test("group variants accept selectors with nested selector lists", () => {
+  assert.match(rule("group-open:hidden"), /^:where\(\.group:is\(\[open\], :popover-open, :open\)\) \.group-open\\:hidden\{display:none\}$/);
+});
