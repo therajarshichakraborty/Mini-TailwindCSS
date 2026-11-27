@@ -1,24 +1,24 @@
 {
-  "name": "@chakrabortyrajarshi2005/chai-tailwind-css",
+  "name": "mini-tailwind-cli",
   "version": "2.0.0",
-  "description": "A Tailwind-compatible, just-in-time utility CSS engine that runs in the browser with one script tag or at build time with a zero-dependency CLI.",
+  "description": "A Tailwind-compatible, just-in-time utility CSS engine. Drop in one script tag for the browser, or compile static CSS with a zero-dependency CLI.",
   "type": "module",
-  "main": "./dist/chai.cjs",
+  "main": "./dist/mini-tailwind.cjs",
   "module": "./src/index.js",
-  "browser": "./dist/chai.min.js",
-  "unpkg": "./dist/chai.min.js",
-  "jsdelivr": "./dist/chai.min.js",
+  "unpkg": "./dist/mini-tailwind.min.js",
+  "jsdelivr": "./dist/mini-tailwind.min.js",
   "exports": {
     ".": {
       "import": "./src/index.js",
-      "require": "./dist/chai.cjs"
+      "require": "./dist/mini-tailwind.cjs"
     },
     "./runtime": "./src/runtime/index.js",
-    "./cdn": "./dist/chai.min.js",
+    "./cdn": "./dist/mini-tailwind.min.js",
     "./package.json": "./package.json"
   },
   "bin": {
-    "chai": "./bin/chai.js"
+    "mini-tailwind": "./bin/mini-tailwind.js",
+    "mtw": "./bin/mini-tailwind.js"
   },
   "files": [
     "bin/",
@@ -43,16 +43,18 @@
     "css",
     "tailwind",
     "tailwindcss",
+    "tailwind-cli",
     "utility-first",
     "jit",
     "atomic-css",
-    "css-in-js",
+    "runtime",
+    "cdn",
     "design-system",
-    "runtime"
+    "cli"
   ],
   "author": "Rajarshi Chakraborty",
   "license": "MIT",
-  "homepage": "https://github.com/therajarshichakraborty/Mini-TailwindCSS#readme",
+  "homepage": "https://therajarshichakraborty.github.io/Mini-TailwindCSS/",
   "bugs": {
     "url": "https://github.com/therajarshichakraborty/Mini-TailwindCSS/issues"
   },
@@ -67,5 +69,8 @@
     "@rollup/plugin-terser": "^0.4.4",
     "rollup": "^4.60.0",
     "vite": "^8.0.1"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
