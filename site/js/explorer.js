@@ -37,7 +37,7 @@ export function initExplorer(engine) {
     current = candidate;
     selected.textContent = candidate;
     const css = engine.generate([candidate], { preflight: false });
-    output.innerHTML = css ? highlightCss(css) : `<span class="text-zinc-500">${escapeHtml(candidate)} does not compile to anything yet.</span>`;
+    output.innerHTML = css ? highlightCss(css) : `<span class="text-subtle">${escapeHtml(candidate)} does not compile to anything yet.</span>`;
     $$("[data-candidate]", results).forEach((item) => item.setAttribute("aria-selected", String(item.dataset.candidate === candidate)));
   };
 

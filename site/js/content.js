@@ -102,7 +102,7 @@ export function initInstall() {
   let current = installs[0];
 
   tabs.innerHTML = installs
-    .map((item, index) => `<button role="tab" data-install="${index}" aria-selected="${index === 0}" class="whitespace-nowrap rounded-lg px-3 py-1.5 font-mono text-xs text-zinc-500 transition-colors hover:text-zinc-200 aria-selected:bg-white/10 aria-selected:text-white">${escapeHtml(item.name)}</button>`)
+    .map((item, index) => `<button role="tab" data-install="${index}" aria-selected="${index === 0}" class="whitespace-nowrap rounded-lg px-3 py-1.5 font-mono text-xs text-subtle transition-colors hover:text-fg aria-selected:bg-white aria-selected:text-fg aria-selected:shadow-sm aria-selected:ring-1 aria-selected:ring-line">${escapeHtml(item.name)}</button>`)
     .join("");
 
   const show = (item) => {

@@ -39,20 +39,20 @@ export async function copy(text, label = "Copied to clipboard") {
 }
 
 const tone = {
-  punct: "text-zinc-600",
-  tag: "text-zinc-100",
-  attr: "text-zinc-400",
-  string: "text-mint",
-  variant: "text-peach",
-  text: "text-zinc-300",
-  selector: "text-peach",
-  property: "text-zinc-300",
-  value: "text-mint",
-  at: "text-zinc-100",
-  keyword: "text-zinc-100",
-  fn: "text-peach",
-  number: "text-peach",
-  comment: "text-zinc-600 italic",
+  punct: "text-zinc-400",
+  tag: "text-zinc-900",
+  attr: "text-zinc-500",
+  string: "text-emerald-700",
+  variant: "text-amber-700",
+  text: "text-zinc-700",
+  selector: "text-amber-700",
+  property: "text-zinc-800",
+  value: "text-emerald-700",
+  at: "text-zinc-900",
+  keyword: "text-zinc-900",
+  fn: "text-amber-700",
+  number: "text-amber-700",
+  comment: "text-zinc-400 italic",
 };
 
 const span = (kind, value) => `<span class="${tone[kind]}">${escapeHtml(value)}</span>`;
@@ -132,7 +132,7 @@ export function highlightJs(code) {
       return span("text", token);
     })
     .join("")
-    .replace(/<span class="text-zinc-300">([A-Za-z_$][\w$]*)<\/span>(?=<span class="text-zinc-600">\(<\/span>)/g, `<span class="${tone.fn}">$1</span>`);
+    .replace(new RegExp(`<span class="${tone.text}">([A-Za-z_$][\\w$]*)</span>(?=<span class="${tone.punct}">\\(</span>)`, "g"), `<span class="${tone.fn}">$1</span>`);
 }
 
 export function highlightShell(code) {
