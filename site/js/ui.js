@@ -120,3 +120,18 @@ export function initCommandPalette(engine) {
     if (event.target === dialog) dialog.close();
   });
 }
+
+export function initWordmark() {
+  const mark = $("#wordmark");
+  if (!mark) return;
+  const layer = mark.lastElementChild;
+  let frame = 0;
+  mark.addEventListener("pointermove", (event) => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const rect = mark.getBoundingClientRect();
+      layer.style.setProperty("--x", `${event.clientX - rect.left}px`);
+      layer.style.setProperty("--y", `${event.clientY - rect.top}px`);
+    });
+  });
+}

@@ -32,6 +32,7 @@ initFaq();
 ui.initCommandPalette(engine);
 features.initStats(runtime);
 ui.initReveal();
+ui.initWordmark();
 
 if (location.hash.startsWith("#playground=")) {
   document.getElementById("playground")?.scrollIntoView();
