@@ -77,6 +77,7 @@ export function createRuntime(initialConfig = {}) {
       rules: generated.ruleCount,
       duration: performance.now() - start,
       builds: stats.builds + 1,
+      initialDuration: stats.initialDuration ?? performance.now() - start,
       bytes: css.length,
     };
     for (const listener of listeners) listener(stats);
