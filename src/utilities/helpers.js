@@ -62,7 +62,7 @@ export function resolveColor(ctx, value, modifier, { strict = true } = {}) {
     if (hint && hint !== "color") return null;
     if (hint === "color" || isColor(inner) || (!strict && !isLength(inner) && !isNumber(inner))) {
       color = inner;
-    } else if (/^var\(/.test(inner) && !strict) {
+    } else if (/^var\(/.test(inner)) {
       color = inner;
     } else {
       return null;
