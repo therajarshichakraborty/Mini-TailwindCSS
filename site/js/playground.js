@@ -3,7 +3,7 @@ import { createEditor } from "./editor.js";
 import { $, $$, copy, debounce, escapeHtml, highlightCss, sanitize, toast } from "./utils.js";
 
 const presets = {
-  Pricing: `<section class="grid min-h-screen place-items-center bg-zinc-50 p-6">
+  Pricing: `<section class="grid min-h-screen place-items-center bg-white p-6">
   <div class="grid w-full max-w-3xl gap-4 md:grid-cols-2">
     <div class="rounded-3xl border border-zinc-200 bg-white p-8">
       <p class="text-sm font-medium text-zinc-500">Starter</p>
@@ -26,7 +26,7 @@ const presets = {
     </div>
   </div>
 </section>`,
-  "Sign in": `<main class="flex min-h-screen items-center justify-center bg-zinc-50 p-6">
+  "Sign in": `<main class="flex min-h-screen items-center justify-center bg-white p-6">
   <form class="w-full max-w-sm rounded-3xl bg-white/80 p-8 shadow-xl shadow-zinc-900/5 ring-1 ring-zinc-900/5 backdrop-blur">
     <div class="mx-auto grid size-12 place-items-center rounded-2xl bg-zinc-900 text-xl text-white">◆</div>
     <h1 class="mt-6 text-center text-2xl font-semibold tracking-tight text-zinc-900">Welcome back</h1>
@@ -39,31 +39,31 @@ const presets = {
     <p class="mt-6 text-center text-xs text-zinc-500">No account? <a href="#" class="font-medium text-zinc-900 underline underline-offset-4">Create one</a></p>
   </form>
 </main>`,
-  Dashboard: `<div class="min-h-screen bg-zinc-950 p-6 text-white md:p-10">
+  Dashboard: `<div class="min-h-screen bg-white p-6 text-zinc-950 md:p-10">
   <div class="flex items-center justify-between">
     <h1 class="text-xl font-semibold tracking-tight">Overview</h1>
-    <span class="rounded-full bg-white/5 px-3 py-1 text-xs text-zinc-400 ring-1 ring-white/10">Last 30 days</span>
+    <span class="rounded-full bg-zinc-50 px-3 py-1 text-xs text-zinc-500 ring-1 ring-zinc-200">Last 30 days</span>
   </div>
   <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-    <div class="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
-      <p class="text-xs text-zinc-400">Revenue</p>
+    <div class="rounded-2xl bg-white p-5 ring-1 ring-zinc-200">
+      <p class="text-xs text-zinc-500">Revenue</p>
       <p class="mt-2 text-3xl font-semibold">$84.2k</p>
-      <p class="mt-1 text-xs text-emerald-400">+12.4%</p>
+      <p class="mt-1 text-xs text-emerald-600">+12.4%</p>
     </div>
-    <div class="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
-      <p class="text-xs text-zinc-400">Active users</p>
+    <div class="rounded-2xl bg-white p-5 ring-1 ring-zinc-200">
+      <p class="text-xs text-zinc-500">Active users</p>
       <p class="mt-2 text-3xl font-semibold">12,941</p>
-      <p class="mt-1 text-xs text-emerald-400">+4.1%</p>
+      <p class="mt-1 text-xs text-emerald-600">+4.1%</p>
     </div>
-    <div class="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
-      <p class="text-xs text-zinc-400">Churn</p>
+    <div class="rounded-2xl bg-white p-5 ring-1 ring-zinc-200">
+      <p class="text-xs text-zinc-500">Churn</p>
       <p class="mt-2 text-3xl font-semibold">1.8%</p>
-      <p class="mt-1 text-xs text-rose-400">+0.2%</p>
+      <p class="mt-1 text-xs text-rose-600">+0.2%</p>
     </div>
-    <div class="rounded-2xl bg-white p-5 text-zinc-950">
-      <p class="text-xs text-zinc-500">Goal</p>
+    <div class="rounded-2xl bg-zinc-950 p-5 text-white">
+      <p class="text-xs text-zinc-400">Goal</p>
       <p class="mt-2 text-3xl font-semibold">78%</p>
-      <div class="mt-3 h-1.5 rounded-full bg-zinc-200"><div class="h-full w-[78%] rounded-full bg-zinc-950"></div></div>
+      <div class="mt-3 h-1.5 rounded-full bg-white/20"><div class="h-full w-[78%] rounded-full bg-white"></div></div>
     </div>
   </div>
 </div>`,
