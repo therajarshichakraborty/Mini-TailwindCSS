@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="site/public/favicon.svg" alt="Mini Tailwind logo" width="64" height="64" />
+
 <img src=".github/assets/hero.jpg" alt="Mini Tailwind: Tailwind syntax, zero build step" width="100%" />
 
 # Mini Tailwind
@@ -56,7 +58,7 @@ Drop in one script tag for the browser, or compile static CSS with a zero-depend
 
 ## Screenshots
 
-The project website is styled **entirely** by Mini Tailwind. Every card is interactive and every interaction compiles new classes live.
+The project website is styled **entirely** by Mini Tailwind in a clean, white, monochrome design. Every card is interactive and every interaction compiles new classes live.
 
 <table>
   <tr>
@@ -72,7 +74,7 @@ The project website is styled **entirely** by Mini Tailwind. Every card is inter
     <td><img src=".github/assets/palette.jpg" alt="Full color palette" /><br /><sub><b>Palette.</b> 22 hues by 11 shades, click to copy.</sub></td>
   </tr>
   <tr>
-    <td><img src=".github/assets/light.jpg" alt="Light theme" /><br /><sub><b>Light theme</b> with a view transition reveal.</sub></td>
+    <td><img src=".github/assets/install.jpg" alt="Install guide with CDN, CLI, config, @apply and API tabs" /><br /><sub><b>Install guide.</b> CDN, CLI, config, @apply and the JavaScript API.</sub></td>
     <td align="center"><img src=".github/assets/mobile.jpg" alt="Mobile layout" width="300" /><br /><sub><b>Fully responsive</b> down to small phones.</sub></td>
   </tr>
 </table>
