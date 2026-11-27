@@ -15,8 +15,6 @@ const [{ initCompiler }, features, { initPlayground }, { initExplorer, initPalet
   import("./ui.js"),
 ]);
 
-ui.initNav();
-ui.initTheme();
 ui.initCopyButtons();
 features.initMarquee();
 features.initVariantChips(runtime);

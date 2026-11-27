@@ -1,5 +1,4 @@
 export const siteConfig = {
-  darkMode: "class",
   theme: {
     extend: {
       colors: {
@@ -11,8 +10,6 @@ export const siteConfig = {
         subtle: "var(--subtle)",
         line: "var(--line)",
         strong: "var(--line-strong)",
-        mint: "#99ffe4",
-        peach: "#ffc799",
       },
       fontFamily: {
         sans: '"Geist", ui-sans-serif, system-ui, sans-serif',

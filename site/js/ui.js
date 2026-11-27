@@ -1,12 +1,5 @@
 import { $, $$, copy, escapeHtml } from "./utils.js";
 
-export function initNav() {
-  const nav = $("#nav");
-  const update = () => nav.toggleAttribute("data-scrolled", window.scrollY > 8);
-  update();
-  window.addEventListener("scroll", update, { passive: true });
-}
-
 export function initReveal() {
   const observer = new IntersectionObserver(
     (entries) => {
@@ -22,38 +15,6 @@ export function initReveal() {
   $$(".reveal").forEach((element, index) => {
     element.style.transitionDelay = `${(index % 3) * 70}ms`;
     observer.observe(element);
-  });
-}
-
-export function initTheme() {
-  const button = $("#theme-toggle");
-  const root = document.documentElement;
-  const meta = $('meta[name="theme-color"]');
-
-  const apply = (dark) => {
-    root.classList.toggle("dark", dark);
-    meta?.setAttribute("content", dark ? "#0a0a0a" : "#fcfcfc");
-    try {
-      localStorage.setItem("mt-theme", dark ? "dark" : "light");
-    } catch {}
-  };
-
-  button.addEventListener("click", (event) => {
-    const dark = !root.classList.contains("dark");
-    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      apply(dark);
-      return;
-    }
-    const x = event.clientX || innerWidth - 80;
-    const y = event.clientY || 32;
-    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    const transition = document.startViewTransition(() => apply(dark));
-    transition.ready.then(() => {
-      root.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-        { duration: 650, easing: "cubic-bezier(0.16, 1, 0.3, 1)", pseudoElement: "::view-transition-new(root)" },
-      );
-    });
   });
 }
 
