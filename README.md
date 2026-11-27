@@ -58,7 +58,7 @@ Drop in one script tag for the browser, or compile static CSS with a zero-depend
 
 ## Screenshots
 
-The project website is styled **entirely** by Mini Tailwind in a clean, white, monochrome design. Every card is interactive and every interaction compiles new classes live.
+The project website is styled **entirely** by Mini Tailwind with a clean white canvas, Bricolage and Inter typography, gradient accents and a GitHub light code theme. Every card is interactive and every interaction compiles new classes live.
 
 <table>
   <tr>
