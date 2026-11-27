@@ -33,7 +33,7 @@ export function initMarquee() {
   const track = $("#marquee");
   if (!track) return;
   const items = frameworks
-    .map((name) => `<span class="flex items-center gap-3"><span class="size-1.5 rounded-full bg-brand-400/70"></span>${name}</span>`)
+    .map((name) => `<span class="flex items-center gap-3"><span class="size-1 rounded-full bg-fg/25"></span>${name}</span>`)
     .join("");
   track.innerHTML = items + items;
 }
@@ -45,7 +45,7 @@ export function initVariantChips(runtime) {
     .map((variant) => `<span data-chip class="rounded-full border border-line bg-raised/50 px-3 py-1.5 font-mono text-[12px] text-muted transition-all duration-500">${variant}</span>`)
     .join("");
   const chips = $$("[data-chip]", container);
-  const active = ["border-brand-500/50", "bg-brand-500/15", "text-brand-300", "-translate-y-0.5"];
+  const active = ["border-fg", "bg-fg", "text-canvas"];
   let index = 0;
   setInterval(() => {
     chips.forEach((chip) => chip.classList.remove(...active));
@@ -97,19 +97,13 @@ export function initArbitrary() {
   const apply = () => {
     const radius = controls.radius.value;
     const rotate = controls.rotate.value;
-    const hue = Number(controls.hue.value);
-    const second = (hue + 50) % 360;
-    const classes = [
-      `rounded-[${radius}px]`,
-      `rotate-[${rotate}deg]`,
-      `bg-[linear-gradient(135deg,hsl(${hue}_90%_66%),hsl(${second}_90%_58%))]`,
-      `shadow-[0_24px_60px_-12px_hsl(${hue}_90%_60%/0.55)]`,
-    ];
-    shape.className = `size-28 transition-all duration-150 ${classes.join(" ")}`;
+    const size = controls.size.value;
+    const classes = [`size-[${size}px]`, `rounded-[${radius}px]`, `rotate-[${rotate}deg]`];
+    shape.className = `bg-fg shadow-[0_20px_50px_-20px_rgb(0_0_0/0.5)] transition-all duration-150 ${classes.join(" ")}`;
     code.textContent = classes.join(" ");
     outputs.radius.textContent = `${radius}px`;
     outputs.rotate.textContent = `${rotate}deg`;
-    outputs.hue.textContent = hue;
+    outputs.size.textContent = `${size}px`;
   };
 
   Object.values(controls).forEach((input) => input.addEventListener("input", apply));
@@ -126,7 +120,7 @@ export function initOpacity() {
     value.textContent = max;
     bars.innerHTML = Array.from({ length: 10 }, (_, index) => {
       const step = Math.round((max * (index + 1)) / 10);
-      return `<div class="h-[${30 + index * 7}%] flex-1 rounded-lg bg-brand-500/${step} transition-all duration-300"></div>`;
+      return `<div class="h-[${30 + index * 7}%] flex-1 rounded-lg bg-fg/${step} transition-all duration-300"></div>`;
     }).join("");
   };
   control.addEventListener("input", render);
@@ -148,6 +142,6 @@ export function initWaveform() {
   if (!wave) return;
   const heights = Array.from({ length: 56 }, (_, index) => Math.round(25 + Math.abs(Math.sin(index * 0.55) * 55 + Math.cos(index * 1.7) * 20)));
   wave.innerHTML = heights
-    .map((height, index) => `<span class="h-[${Math.min(height, 100)}%] flex-1 rounded-full ${index < 20 ? "bg-brand-500" : "bg-fg/15"}"></span>`)
+    .map((height, index) => `<span class="h-[${Math.min(height, 100)}%] flex-1 rounded-full ${index < 20 ? "bg-fg" : "bg-fg/15"}"></span>`)
     .join("");
 }

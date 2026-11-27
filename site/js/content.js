@@ -128,7 +128,7 @@ export function initFaq() {
   list.innerHTML = faqs
     .map(
       ([question, answer], index) => `<details class="group py-2" ${index === 0 ? "open" : ""}>
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-left text-lg font-medium tracking-tight transition-colors hover:text-brand-400 [&::-webkit-details-marker]:hidden">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-left text-lg font-medium tracking-tight transition-colors hover:text-muted [&::-webkit-details-marker]:hidden">
           ${escapeHtml(question)}
           <span class="grid size-8 shrink-0 place-items-center rounded-full border border-line text-muted transition-transform duration-300 group-open:rotate-45">
             <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14" /></svg>

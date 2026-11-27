@@ -14,29 +14,29 @@ const presets = {
       </ul>
       <button class="mt-8 w-full rounded-xl border border-zinc-200 py-3 text-sm font-semibold text-zinc-900 hover:bg-zinc-50">Get started</button>
     </div>
-    <div class="relative rounded-3xl bg-zinc-950 p-8 text-white shadow-2xl shadow-indigo-500/30 ring-1 ring-white/10">
-      <span class="absolute -top-3 right-8 rounded-full bg-gradient-to-r from-indigo-500 to-fuchsia-500 px-3 py-1 text-xs font-semibold">Popular</span>
-      <p class="text-sm font-medium text-indigo-300">Pro</p>
+    <div class="relative rounded-3xl bg-zinc-950 p-8 text-white shadow-2xl shadow-zinc-950/20 ring-1 ring-white/10">
+      <span class="absolute -top-3 right-8 rounded-full bg-white px-3 py-1 text-xs font-semibold text-zinc-950 ring-1 ring-zinc-200">Popular</span>
+      <p class="text-sm font-medium text-zinc-400">Pro</p>
       <p class="mt-4 text-5xl font-semibold tracking-tight">$24<span class="text-base font-normal text-zinc-500">/mo</span></p>
       <ul class="mt-8 space-y-3 text-sm text-zinc-300">
-        <li class="flex gap-3"><span class="text-indigo-400">✓</span> Unlimited projects</li>
-        <li class="flex gap-3"><span class="text-indigo-400">✓</span> Priority support</li>
+        <li class="flex gap-3"><span class="text-white">✓</span> Unlimited projects</li>
+        <li class="flex gap-3"><span class="text-white">✓</span> Priority support</li>
       </ul>
-      <button class="mt-8 w-full rounded-xl bg-white py-3 text-sm font-semibold text-zinc-950 transition hover:bg-indigo-100">Upgrade</button>
+      <button class="mt-8 w-full rounded-xl bg-white py-3 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200">Upgrade</button>
     </div>
   </div>
 </section>`,
-  "Sign in": `<main class="flex min-h-screen items-center justify-center bg-gradient-to-br from-sky-50 via-white to-indigo-50 p-6">
-  <form class="w-full max-w-sm rounded-3xl bg-white/80 p-8 shadow-xl shadow-sky-900/5 ring-1 ring-zinc-900/5 backdrop-blur">
+  "Sign in": `<main class="flex min-h-screen items-center justify-center bg-zinc-50 p-6">
+  <form class="w-full max-w-sm rounded-3xl bg-white/80 p-8 shadow-xl shadow-zinc-900/5 ring-1 ring-zinc-900/5 backdrop-blur">
     <div class="mx-auto grid size-12 place-items-center rounded-2xl bg-zinc-900 text-xl text-white">◆</div>
     <h1 class="mt-6 text-center text-2xl font-semibold tracking-tight text-zinc-900">Welcome back</h1>
     <p class="mt-1 text-center text-sm text-zinc-500">Sign in to continue to your workspace</p>
     <label class="mt-8 block text-sm font-medium text-zinc-700">Email</label>
-    <input type="email" placeholder="you@company.com" class="mt-2 w-full rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm outline-none placeholder:text-zinc-400 focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15" />
+    <input type="email" placeholder="you@company.com" class="mt-2 w-full rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm outline-none placeholder:text-zinc-400 focus:border-zinc-900 focus:ring-4 focus:ring-zinc-900/10" />
     <label class="mt-4 block text-sm font-medium text-zinc-700">Password</label>
-    <input type="password" value="hunter22" class="mt-2 w-full rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm outline-none focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15" />
+    <input type="password" value="hunter22" class="mt-2 w-full rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm outline-none focus:border-zinc-900 focus:ring-4 focus:ring-zinc-900/10" />
     <button class="mt-6 w-full rounded-xl bg-zinc-900 py-3 text-sm font-semibold text-white shadow-lg shadow-zinc-900/20 transition hover:-translate-y-px hover:bg-zinc-800 active:translate-y-0">Sign in</button>
-    <p class="mt-6 text-center text-xs text-zinc-500">No account? <a href="#" class="font-medium text-sky-600 underline-offset-4 hover:underline">Create one</a></p>
+    <p class="mt-6 text-center text-xs text-zinc-500">No account? <a href="#" class="font-medium text-zinc-900 underline underline-offset-4">Create one</a></p>
   </form>
 </main>`,
   Dashboard: `<div class="min-h-screen bg-zinc-950 p-6 text-white md:p-10">
@@ -60,10 +60,10 @@ const presets = {
       <p class="mt-2 text-3xl font-semibold">1.8%</p>
       <p class="mt-1 text-xs text-rose-400">+0.2%</p>
     </div>
-    <div class="rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-600 p-5">
-      <p class="text-xs text-violet-200">Goal</p>
+    <div class="rounded-2xl bg-white p-5 text-zinc-950">
+      <p class="text-xs text-zinc-500">Goal</p>
       <p class="mt-2 text-3xl font-semibold">78%</p>
-      <div class="mt-3 h-1.5 rounded-full bg-white/20"><div class="h-full w-[78%] rounded-full bg-white"></div></div>
+      <div class="mt-3 h-1.5 rounded-full bg-zinc-200"><div class="h-full w-[78%] rounded-full bg-zinc-950"></div></div>
     </div>
   </div>
 </div>`,
@@ -130,7 +130,7 @@ export function initPlayground() {
   const editor = createEditor(host, { value: initial, label: "Playground HTML", onChange: schedule });
 
   presetBar.innerHTML = Object.keys(presets)
-    .map((name) => `<button role="tab" data-preset="${escapeHtml(name)}" aria-selected="${name === active}" class="rounded-full border border-line px-4 py-2 text-sm text-muted transition-all hover:border-strong hover:text-fg aria-selected:border-brand-500/50 aria-selected:bg-brand-500/10 aria-selected:text-fg">${escapeHtml(name)}</button>`)
+    .map((name) => `<button role="tab" data-preset="${escapeHtml(name)}" aria-selected="${name === active}" class="rounded-full border border-line px-4 py-2 text-sm text-muted transition-all hover:border-strong hover:text-fg aria-selected:border-fg aria-selected:bg-fg aria-selected:text-canvas">${escapeHtml(name)}</button>`)
     .join("");
 
   presetBar.addEventListener("click", (event) => {

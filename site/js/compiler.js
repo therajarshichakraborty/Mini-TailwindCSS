@@ -2,7 +2,7 @@ import { createEditor } from "./editor.js";
 import { $, highlightCss, sanitize } from "./utils.js";
 
 const snippets = [
-  `<div class="rounded-3xl bg-white p-6 shadow-2xl shadow-indigo-500/20 ring-1 ring-black/5">
+  `<div class="rounded-3xl bg-white p-6 shadow-2xl shadow-black/10 ring-1 ring-black/5">
   <div class="flex items-center gap-4">
     <img class="size-14 rounded-2xl object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=160&h=160&fit=crop&q=70" alt="" />
     <div>
@@ -16,9 +16,9 @@ const snippets = [
     <button class="rounded-xl border border-zinc-200 px-4 text-sm text-zinc-700 hover:bg-zinc-50">Message</button>
   </div>
 </div>`,
-  `<div class="overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 p-px shadow-2xl shadow-violet-500/30">
-  <div class="rounded-[23px] bg-zinc-950/90 p-6 text-white backdrop-blur">
-    <p class="text-xs font-medium uppercase tracking-widest text-violet-300">Monthly revenue</p>
+  `<div class="rounded-3xl bg-zinc-950 p-px shadow-2xl shadow-black/30 ring-1 ring-white/10">
+  <div class="rounded-[23px] bg-zinc-950 p-6 text-white">
+    <p class="text-xs font-medium uppercase tracking-widest text-zinc-500">Monthly revenue</p>
     <p class="mt-3 text-5xl font-semibold tracking-tighter">$48,290</p>
     <p class="mt-2 inline-flex items-center gap-1 rounded-full bg-emerald-400/15 px-2.5 py-1 text-xs font-medium text-emerald-300">+18.2% vs last month</p>
     <div class="mt-6 flex h-16 items-end gap-1.5">
@@ -27,7 +27,7 @@ const snippets = [
       <div class="h-[45%] flex-1 rounded-md bg-white/15"></div>
       <div class="h-[70%] flex-1 rounded-md bg-white/20"></div>
       <div class="h-[62%] flex-1 rounded-md bg-white/20"></div>
-      <div class="h-full flex-1 rounded-md bg-gradient-to-t from-violet-400 to-fuchsia-300"></div>
+      <div class="h-full flex-1 rounded-md bg-white"></div>
     </div>
   </div>
 </div>`,

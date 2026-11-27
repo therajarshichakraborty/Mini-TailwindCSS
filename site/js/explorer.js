@@ -51,7 +51,7 @@ export function initExplorer(engine) {
       .slice(0, 150)
       .map(
         (name) =>
-          `<button data-candidate="${escapeHtml(name)}" aria-selected="false" class="flex min-w-0 items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2.5 text-left font-mono text-[12px] text-muted transition-colors hover:border-strong hover:text-fg aria-selected:border-brand-500/50 aria-selected:bg-brand-500/10 aria-selected:text-fg">${swatch(name)}<span class="truncate">${escapeHtml(name)}</span></button>`,
+          `<button data-candidate="${escapeHtml(name)}" aria-selected="false" class="flex min-w-0 items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2.5 text-left font-mono text-[12px] text-muted transition-colors hover:border-strong hover:text-fg aria-selected:border-strong aria-selected:bg-fg/5 aria-selected:text-fg">${swatch(name)}<span class="truncate">${escapeHtml(name)}</span></button>`,
       )
       .join("");
     if (query && engine.isValid(query)) show(query);
@@ -94,7 +94,7 @@ export function initPalette() {
           `<div class="grid grid-cols-[6rem_repeat(11,minmax(0,1fr))] items-center gap-1.5"><span class="text-xs font-medium capitalize text-muted">${name}</span>${shadeScale
             .map(
               (shade) =>
-                `<button data-color="${name}-${shade}" data-hex="${palette[name][shade]}" class="group relative h-10 rounded-lg bg-${name}-${shade} ring-1 ring-inset ring-fg/5 transition-transform duration-200 hover:z-10 hover:scale-[1.18] hover:shadow-xl focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400" aria-label="${name} ${shade}"><span class="pointer-events-none absolute -top-8 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-zinc-950 px-2 py-1 font-mono text-[10px] text-white shadow-lg group-hover:block">${palette[name][shade]}</span></button>`,
+                `<button data-color="${name}-${shade}" data-hex="${palette[name][shade]}" class="group relative h-10 rounded-lg bg-${name}-${shade} ring-1 ring-inset ring-fg/5 transition-transform duration-200 hover:z-10 hover:scale-[1.18] hover:shadow-xl focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg" aria-label="${name} ${shade}"><span class="pointer-events-none absolute -top-8 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-zinc-950 px-2 py-1 font-mono text-[10px] text-white shadow-lg group-hover:block">${palette[name][shade]}</span></button>`,
             )
             .join("")}</div>`,
       )
