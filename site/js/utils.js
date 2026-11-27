@@ -39,20 +39,20 @@ export async function copy(text, label = "Copied to clipboard") {
 }
 
 const tone = {
-  punct: "text-zinc-400",
-  tag: "text-zinc-900",
-  attr: "text-zinc-500",
-  string: "text-emerald-700",
-  variant: "text-amber-700",
-  text: "text-zinc-700",
-  selector: "text-amber-700",
-  property: "text-zinc-800",
-  value: "text-emerald-700",
-  at: "text-zinc-900",
-  keyword: "text-zinc-900",
-  fn: "text-amber-700",
-  number: "text-amber-700",
-  comment: "text-zinc-400 italic",
+  punct: "text-gh-muted",
+  tag: "text-gh-tag",
+  attr: "text-gh-attr",
+  string: "text-gh-string",
+  variant: "text-gh-fn",
+  text: "text-gh-fg",
+  selector: "text-gh-selector",
+  property: "text-gh-attr",
+  value: "text-gh-string",
+  at: "text-gh-keyword",
+  keyword: "text-gh-keyword",
+  fn: "text-gh-fn",
+  number: "text-gh-attr",
+  comment: "text-gh-comment italic",
 };
 
 const span = (kind, value) => `<span class="${tone[kind]}">${escapeHtml(value)}</span>`;
