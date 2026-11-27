@@ -51,7 +51,7 @@ export function initExplorer(engine) {
       .slice(0, 150)
       .map(
         (name) =>
-          `<button data-candidate="${escapeHtml(name)}" aria-selected="false" class="flex min-w-0 items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2.5 text-left font-mono text-[12px] text-muted transition-colors hover:border-strong hover:text-fg aria-selected:border-strong aria-selected:bg-fg/5 aria-selected:text-fg">${swatch(name)}<span class="truncate">${escapeHtml(name)}</span></button>`,
+          `<button data-candidate="${escapeHtml(name)}" aria-selected="false" class="flex min-w-0 items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2.5 text-left font-mono text-[12px] text-muted transition-colors hover:border-strong hover:text-fg aria-selected:border-emerald-300 aria-selected:bg-emerald-50 aria-selected:text-emerald-800">${swatch(name)}<span class="truncate">${escapeHtml(name)}</span></button>`,
       )
       .join("");
     if (query && engine.isValid(query)) show(query);

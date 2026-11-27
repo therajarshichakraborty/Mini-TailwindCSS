@@ -79,7 +79,7 @@ const presets = {
 };
 
 function documentFor(html, css) {
-  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&display=swap"><style>${css}body{font-family:Geist,ui-sans-serif,system-ui,sans-serif}</style></head><body>${sanitize(html)}</body></html>`;
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap"><style>${css}body{font-family:Inter,ui-sans-serif,system-ui,sans-serif}</style></head><body>${sanitize(html)}</body></html>`;
 }
 
 function encode(value) {

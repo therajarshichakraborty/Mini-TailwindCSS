@@ -29,11 +29,13 @@ const variants = [
 
 const frameworks = ["Plain HTML", "React", "Vue", "Svelte", "Astro", "Solid", "Preact", "Lit", "Alpine.js", "htmx", "Next.js", "Nuxt", "Eleventy", "Hugo", "Rails", "Laravel", "Django", "Phoenix"];
 
+const dots = ["bg-sky-500", "bg-violet-500", "bg-pink-500", "bg-amber-500", "bg-emerald-500", "bg-indigo-500"];
+
 export function initMarquee() {
   const track = $("#marquee");
   if (!track) return;
   const items = frameworks
-    .map((name) => `<span class="flex items-center gap-3"><span class="size-1 rounded-full bg-fg/25"></span>${name}</span>`)
+    .map((name, index) => `<span class="flex items-center gap-3"><span class="size-1.5 rounded-full ${dots[index % dots.length]}"></span>${name}</span>`)
     .join("");
   track.innerHTML = items + items;
 }
@@ -45,11 +47,18 @@ export function initVariantChips(runtime) {
     .map((variant) => `<span data-chip class="rounded-full border border-line bg-raised/50 px-3 py-1.5 font-mono text-[12px] text-muted transition-all duration-500">${variant}</span>`)
     .join("");
   const chips = $$("[data-chip]", container);
-  const active = ["border-fg", "bg-fg", "text-canvas"];
+  const palettes = [
+    ["border-sky-200", "bg-sky-50", "text-sky-700"],
+    ["border-violet-200", "bg-violet-50", "text-violet-700"],
+    ["border-pink-200", "bg-pink-50", "text-pink-700"],
+    ["border-emerald-200", "bg-emerald-50", "text-emerald-700"],
+    ["border-amber-200", "bg-amber-50", "text-amber-700"],
+  ];
+  const all = palettes.flat();
   let index = 0;
   setInterval(() => {
-    chips.forEach((chip) => chip.classList.remove(...active));
-    for (let offset = 0; offset < 3; offset++) chips[(index + offset * 7) % chips.length].classList.add(...active);
+    chips.forEach((chip) => chip.classList.remove(...all));
+    for (let offset = 0; offset < 3; offset++) chips[(index + offset * 7) % chips.length].classList.add(...palettes[(index + offset) % palettes.length]);
     index = (index + 1) % chips.length;
   }, 900);
   const count = $("#variant-count");
@@ -99,7 +108,7 @@ export function initArbitrary() {
     const rotate = controls.rotate.value;
     const size = controls.size.value;
     const classes = [`size-[${size}px]`, `rounded-[${radius}px]`, `rotate-[${rotate}deg]`];
-    shape.className = `bg-fg shadow-[0_20px_50px_-20px_rgb(0_0_0/0.5)] transition-all duration-150 ${classes.join(" ")}`;
+    shape.className = `bg-[linear-gradient(135deg,#38bdf8,#8b5cf6_55%,#ec4899)] shadow-[0_24px_50px_-20px_rgb(139_92_246/0.6)] transition-all duration-150 ${classes.join(" ")}`;
     code.textContent = classes.join(" ");
     outputs.radius.textContent = `${radius}px`;
     outputs.rotate.textContent = `${rotate}deg`;
@@ -120,7 +129,7 @@ export function initOpacity() {
     value.textContent = max;
     bars.innerHTML = Array.from({ length: 10 }, (_, index) => {
       const step = Math.round((max * (index + 1)) / 10);
-      return `<div class="h-[${30 + index * 7}%] flex-1 rounded-lg bg-fg/${step} transition-all duration-300"></div>`;
+      return `<div class="h-[${30 + index * 7}%] flex-1 rounded-lg bg-violet-500/${step} transition-all duration-300"></div>`;
     }).join("");
   };
   control.addEventListener("input", render);
@@ -142,6 +151,6 @@ export function initWaveform() {
   if (!wave) return;
   const heights = Array.from({ length: 56 }, (_, index) => Math.round(25 + Math.abs(Math.sin(index * 0.55) * 55 + Math.cos(index * 1.7) * 20)));
   wave.innerHTML = heights
-    .map((height, index) => `<span class="h-[${Math.min(height, 100)}%] flex-1 rounded-full ${index < 20 ? "bg-fg" : "bg-fg/15"}"></span>`)
+    .map((height, index) => `<span class="h-[${Math.min(height, 100)}%] flex-1 rounded-full ${index < 20 ? "bg-violet-500" : "bg-fg/15"}"></span>`)
     .join("");
 }
