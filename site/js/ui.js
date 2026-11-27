@@ -7,21 +7,6 @@ export function initNav() {
   window.addEventListener("scroll", update, { passive: true });
 }
 
-export function initSpotlight() {
-  const hero = $("#top");
-  const light = $("#spotlight");
-  if (!hero || !light || matchMedia("(pointer: coarse)").matches) return;
-  let frame = 0;
-  hero.addEventListener("pointermove", (event) => {
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => {
-      const rect = hero.getBoundingClientRect();
-      light.style.setProperty("--x", `${event.clientX - rect.left}px`);
-      light.style.setProperty("--y", `${event.clientY - rect.top}px`);
-    });
-  });
-}
-
 export function initReveal() {
   const observer = new IntersectionObserver(
     (entries) => {
@@ -47,7 +32,7 @@ export function initTheme() {
 
   const apply = (dark) => {
     root.classList.toggle("dark", dark);
-    meta?.setAttribute("content", dark ? "#07070a" : "#fbfbfc");
+    meta?.setAttribute("content", dark ? "#0a0a0a" : "#fcfcfc");
     try {
       localStorage.setItem("mt-theme", dark ? "dark" : "light");
     } catch {}

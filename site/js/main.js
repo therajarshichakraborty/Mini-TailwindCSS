@@ -16,7 +16,6 @@ const [{ initCompiler }, features, { initPlayground }, { initExplorer, initPalet
 ]);
 
 ui.initNav();
-ui.initSpotlight();
 ui.initTheme();
 ui.initCopyButtons();
 features.initMarquee();
