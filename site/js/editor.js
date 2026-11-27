@@ -2,11 +2,11 @@ import { highlightHtml } from "./utils.js";
 
 export function createEditor(container, { value = "", onChange = () => {}, label = "Code editor" } = {}) {
   container.innerHTML = `
-    <div class="relative flex h-full overflow-hidden bg-[#0b0b10] font-mono text-[12.5px] leading-[1.75]">
-      <div data-lines class="pointer-events-none select-none overflow-hidden border-r border-white/5 py-5 pl-4 pr-3 text-right text-zinc-600 tabular-nums"></div>
+    <div class="relative flex h-full overflow-hidden bg-[#101010] font-mono text-[12.5px] leading-[1.75]">
+      <div data-lines class="pointer-events-none select-none overflow-hidden border-r border-white/5 py-5 pl-4 pr-3 text-right text-zinc-700 tabular-nums"></div>
       <div class="relative flex-1 overflow-hidden">
         <pre data-mirror aria-hidden="true" class="pointer-events-none absolute inset-0 m-0 overflow-hidden whitespace-pre p-5 text-zinc-200"></pre>
-        <textarea data-input aria-label="${label}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" class="code-area scrollbar-thin absolute inset-0 size-full resize-none overflow-auto whitespace-pre bg-transparent p-5 text-transparent outline-none selection:bg-brand-500/35"></textarea>
+        <textarea data-input aria-label="${label}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" class="code-area scrollbar-thin absolute inset-0 size-full resize-none overflow-auto whitespace-pre bg-transparent p-5 text-transparent outline-none selection:bg-white/15"></textarea>
       </div>
     </div>`;
 
