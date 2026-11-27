@@ -249,7 +249,7 @@ export function createVariants(config) {
       return { selector: `&[${attribute}]`, order: familyOrder.data };
     }
 
-    const nth = /^(nth|nth-last|nth-of-type|nth-last-of-type)-(.+)$/.exec(name);
+    const nth = /^(nth-last-of-type|nth-of-type|nth-last|nth)-(.+)$/.exec(name);
     if (nth) {
       const pseudo = { nth: "nth-child", "nth-last": "nth-last-child", "nth-of-type": "nth-of-type", "nth-last-of-type": "nth-last-of-type" }[nth[1]];
       const value = isBracketed(nth[2]) ? decodeArbitrary(nth[2].slice(1, -1)) : /^\d+$/.test(nth[2]) ? nth[2] : null;

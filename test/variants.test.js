@@ -70,3 +70,9 @@ test("unknown variants invalidate the candidate", () => {
 test("group variants accept selectors with nested selector lists", () => {
   assert.match(rule("group-open:hidden"), /^:where\(\.group:is\(\[open\], :popover-open, :open\)\) \.group-open\\:hidden\{display:none\}$/);
 });
+
+test("nth variants prefer the most specific family", () => {
+  assert.match(rule("nth-last-2:hidden"), /:nth-last-child\(2\)/);
+  assert.match(rule("nth-of-type-[3n]:hidden"), /:nth-of-type\(3n\)/);
+  assert.match(rule("nth-last-of-type-1:hidden"), /:nth-last-of-type\(1\)/);
+});
