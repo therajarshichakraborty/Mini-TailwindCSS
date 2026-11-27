@@ -146,7 +146,7 @@ export function registerFont(api) {
     result({
       decls: {
         "font-variant-numeric":
-          "var(--chai-ordinal) var(--chai-slashed-zero) var(--chai-numeric-figure) var(--chai-numeric-spacing) var(--chai-numeric-fraction)",
+          "var(--mt-ordinal) var(--mt-slashed-zero) var(--mt-numeric-figure) var(--mt-numeric-spacing) var(--mt-numeric-fraction)",
         ...value,
       },
       uses: ["numeric"],
@@ -154,14 +154,14 @@ export function registerFont(api) {
 
   api.static("normal-nums", { "font-variant-numeric": "normal" });
   for (const [name, variable, value] of [
-    ["ordinal", "--chai-ordinal", "ordinal"],
-    ["slashed-zero", "--chai-slashed-zero", "slashed-zero"],
-    ["lining-nums", "--chai-numeric-figure", "lining-nums"],
-    ["oldstyle-nums", "--chai-numeric-figure", "oldstyle-nums"],
-    ["proportional-nums", "--chai-numeric-spacing", "proportional-nums"],
-    ["tabular-nums", "--chai-numeric-spacing", "tabular-nums"],
-    ["diagonal-fractions", "--chai-numeric-fraction", "diagonal-fractions"],
-    ["stacked-fractions", "--chai-numeric-fraction", "stacked-fractions"],
+    ["ordinal", "--mt-ordinal", "ordinal"],
+    ["slashed-zero", "--mt-slashed-zero", "slashed-zero"],
+    ["lining-nums", "--mt-numeric-figure", "lining-nums"],
+    ["oldstyle-nums", "--mt-numeric-figure", "oldstyle-nums"],
+    ["proportional-nums", "--mt-numeric-spacing", "proportional-nums"],
+    ["tabular-nums", "--mt-numeric-spacing", "tabular-nums"],
+    ["diagonal-fractions", "--mt-numeric-fraction", "diagonal-fractions"],
+    ["stacked-fractions", "--mt-numeric-fraction", "stacked-fractions"],
   ]) {
     api.functional(name, ({ value: input }) => (input ? null : numeric({ [variable]: value })), { bare: true });
   }

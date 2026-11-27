@@ -31,7 +31,7 @@ export function registerBackgroundImage(api) {
   api.static("bg-none", { "background-image": "none" });
 
   for (const [key, direction] of Object.entries(directions)) {
-    const decls = { "background-image": `linear-gradient(${direction}, var(--chai-gradient-stops))` };
+    const decls = { "background-image": `linear-gradient(${direction}, var(--mt-gradient-stops))` };
     api.static(`bg-gradient-to-${key}`, decls);
     api.static(`bg-linear-to-${key}`, decls);
   }
@@ -40,9 +40,9 @@ export function registerBackgroundImage(api) {
     "bg-linear",
     ({ value, negative }) => {
       if (!value) return null;
-      if (value.arbitrary) return { "background-image": `linear-gradient(${value.value}, var(--chai-gradient-stops))` };
+      if (value.arbitrary) return { "background-image": `linear-gradient(${value.value}, var(--mt-gradient-stops))` };
       if (!/^\d+$/.test(value.value)) return null;
-      return { "background-image": `linear-gradient(${negative ? "-" : ""}${value.value}deg, var(--chai-gradient-stops))` };
+      return { "background-image": `linear-gradient(${negative ? "-" : ""}${value.value}deg, var(--mt-gradient-stops))` };
     },
     { negative: true, suggest: ["45", "90", "135", "180"] },
   );
@@ -50,7 +50,7 @@ export function registerBackgroundImage(api) {
   api.functional(
     "bg-radial",
     ({ value }) => ({
-      "background-image": `radial-gradient(${value?.arbitrary ? `${value.value}, ` : ""}var(--chai-gradient-stops))`,
+      "background-image": `radial-gradient(${value?.arbitrary ? `${value.value}, ` : ""}var(--mt-gradient-stops))`,
     }),
     { bare: true },
   );
@@ -60,7 +60,7 @@ export function registerBackgroundImage(api) {
     ({ value, negative }) => {
       if (value && !value.arbitrary && !/^\d+$/.test(value.value)) return null;
       const angle = value ? (value.arbitrary ? value.value : `from ${negative ? "-" : ""}${value.value}deg`) : null;
-      return { "background-image": `conic-gradient(${angle ? `${angle}, ` : ""}var(--chai-gradient-stops))` };
+      return { "background-image": `conic-gradient(${angle ? `${angle}, ` : ""}var(--mt-gradient-stops))` };
     },
     { bare: true, negative: true },
   );
@@ -84,14 +84,14 @@ export function registerGradientStops(api) {
     "from",
     ({ value, modifier }, ctx) => {
       const position = positionOf(value);
-      if (position) return result({ decls: { "--chai-gradient-from-position": position }, uses: ["gradient"] });
+      if (position) return result({ decls: { "--mt-gradient-from-position": position }, uses: ["gradient"] });
       const color = resolveColor(ctx, value, modifier);
       if (!color) return null;
       return result({
         decls: {
-          "--chai-gradient-from": `${color} var(--chai-gradient-from-position)`,
-          "--chai-gradient-to": `${transparentOf(color)} var(--chai-gradient-to-position)`,
-          "--chai-gradient-stops": "var(--chai-gradient-from), var(--chai-gradient-to)",
+          "--mt-gradient-from": `${color} var(--mt-gradient-from-position)`,
+          "--mt-gradient-to": `${transparentOf(color)} var(--mt-gradient-to-position)`,
+          "--mt-gradient-stops": "var(--mt-gradient-from), var(--mt-gradient-to)",
         },
         uses: ["gradient"],
       });
@@ -103,13 +103,13 @@ export function registerGradientStops(api) {
     "via",
     ({ value, modifier }, ctx) => {
       const position = positionOf(value);
-      if (position) return result({ decls: { "--chai-gradient-via-position": position }, uses: ["gradient"] });
+      if (position) return result({ decls: { "--mt-gradient-via-position": position }, uses: ["gradient"] });
       const color = resolveColor(ctx, value, modifier);
       if (!color) return null;
       return result({
         decls: {
-          "--chai-gradient-to": `${transparentOf(color)} var(--chai-gradient-to-position)`,
-          "--chai-gradient-stops": `var(--chai-gradient-from), ${color} var(--chai-gradient-via-position), var(--chai-gradient-to)`,
+          "--mt-gradient-to": `${transparentOf(color)} var(--mt-gradient-to-position)`,
+          "--mt-gradient-stops": `var(--mt-gradient-from), ${color} var(--mt-gradient-via-position), var(--mt-gradient-to)`,
         },
         uses: ["gradient"],
       });
@@ -121,11 +121,11 @@ export function registerGradientStops(api) {
     "to",
     ({ value, modifier }, ctx) => {
       const position = positionOf(value);
-      if (position) return result({ decls: { "--chai-gradient-to-position": position }, uses: ["gradient"] });
+      if (position) return result({ decls: { "--mt-gradient-to-position": position }, uses: ["gradient"] });
       const color = resolveColor(ctx, value, modifier);
       if (!color) return null;
       return result({
-        decls: { "--chai-gradient-to": `${color} var(--chai-gradient-to-position)` },
+        decls: { "--mt-gradient-to": `${color} var(--mt-gradient-to-position)` },
         uses: ["gradient"],
       });
     },

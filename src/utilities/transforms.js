@@ -3,7 +3,7 @@ import { formatNumber } from "../core/values.js";
 import { fraction, negate, spacing, spacingKeys } from "./helpers.js";
 
 const transformChain =
-  "translate(var(--chai-translate-x), var(--chai-translate-y)) rotate(var(--chai-rotate)) skewX(var(--chai-skew-x)) skewY(var(--chai-skew-y)) scaleX(var(--chai-scale-x)) scaleY(var(--chai-scale-y))";
+  "translate(var(--mt-translate-x), var(--mt-translate-y)) rotate(var(--mt-rotate)) skewX(var(--mt-skew-x)) skewY(var(--mt-skew-y)) scaleX(var(--mt-scale-x)) scaleY(var(--mt-scale-y))";
 
 const transform = (decls) => result({ decls: { ...decls, transform: transformChain }, uses: ["transform"] });
 
@@ -34,9 +34,9 @@ export function registerTransforms(api) {
   api.functional("origin", ({ value }) => (value?.arbitrary ? { "transform-origin": value.value } : null));
 
   for (const [axis, variables] of [
-    ["translate", ["--chai-translate-x", "--chai-translate-y"]],
-    ["translate-x", ["--chai-translate-x"]],
-    ["translate-y", ["--chai-translate-y"]],
+    ["translate", ["--mt-translate-x", "--mt-translate-y"]],
+    ["translate-x", ["--mt-translate-x"]],
+    ["translate-y", ["--mt-translate-y"]],
   ]) {
     api.functional(
       axis,
@@ -56,7 +56,7 @@ export function registerTransforms(api) {
       let resolved = degrees(value);
       if (resolved === null) return null;
       if (negative) resolved = negate(resolved);
-      return transform({ "--chai-rotate": resolved });
+      return transform({ "--mt-rotate": resolved });
     },
     { negative: true, suggest: ["0", "1", "2", "3", "6", "12", "45", "90", "180"] },
   );
@@ -68,16 +68,16 @@ export function registerTransforms(api) {
         let resolved = degrees(value);
         if (resolved === null) return null;
         if (negative) resolved = negate(resolved);
-        return transform({ [`--chai-skew-${axis}`]: resolved });
+        return transform({ [`--mt-skew-${axis}`]: resolved });
       },
       { negative: true, suggest: ["0", "1", "2", "3", "6", "12"] },
     );
   }
 
   for (const [root, variables] of [
-    ["scale", ["--chai-scale-x", "--chai-scale-y"]],
-    ["scale-x", ["--chai-scale-x"]],
-    ["scale-y", ["--chai-scale-y"]],
+    ["scale", ["--mt-scale-x", "--mt-scale-y"]],
+    ["scale-x", ["--mt-scale-x"]],
+    ["scale-y", ["--mt-scale-y"]],
   ]) {
     api.functional(
       root,
@@ -97,7 +97,7 @@ export function registerTransforms(api) {
     "transform-gpu",
     {
       transform:
-        "translate3d(var(--chai-translate-x), var(--chai-translate-y), 0) rotate(var(--chai-rotate)) skewX(var(--chai-skew-x)) skewY(var(--chai-skew-y)) scaleX(var(--chai-scale-x)) scaleY(var(--chai-scale-y))",
+        "translate3d(var(--mt-translate-x), var(--mt-translate-y), 0) rotate(var(--mt-rotate)) skewX(var(--mt-skew-x)) skewY(var(--mt-skew-y)) scaleX(var(--mt-scale-x)) scaleY(var(--mt-scale-y))",
     },
     { uses: ["transform"] },
   );
@@ -157,8 +157,8 @@ export function registerTransitions(api) {
       if (!property) return null;
       return {
         "transition-property": property,
-        "transition-timing-function": `var(--chai-ease, ${timing})`,
-        "transition-duration": "var(--chai-duration, 150ms)",
+        "transition-timing-function": `var(--mt-ease, ${timing})`,
+        "transition-duration": "var(--mt-duration, 150ms)",
       };
     },
     { bare: true, suggest: ["all", "colors", "opacity", "shadow", "transform", "none"] },
@@ -183,7 +183,7 @@ export function registerTransitions(api) {
     "duration",
     ({ value }) => {
       const resolved = time(value);
-      return resolved ? { "--chai-duration": resolved, "transition-duration": resolved } : null;
+      return resolved ? { "--mt-duration": resolved, "transition-duration": resolved } : null;
     },
     { suggest: ["0", "75", "100", "150", "200", "300", "500", "700", "1000"] },
   );
@@ -192,7 +192,7 @@ export function registerTransitions(api) {
     ({ value }, { theme }) => {
       if (!value) return null;
       const resolved = value.arbitrary ? value.value : theme.transitionTimingFunction[value.value];
-      return resolved ? { "--chai-ease": resolved, "transition-timing-function": resolved } : null;
+      return resolved ? { "--mt-ease": resolved, "transition-timing-function": resolved } : null;
     },
     { suggest: (theme) => Object.keys(theme.transitionTimingFunction).filter((key) => key !== "DEFAULT") },
   );

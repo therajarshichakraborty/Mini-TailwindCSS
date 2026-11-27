@@ -39,12 +39,12 @@ export function registerInteractivity(api) {
   for (const axis of ["x", "y", "both"]) {
     api.static(
       `snap-${axis}`,
-      { "scroll-snap-type": `${axis} var(--chai-scroll-snap-strictness)` },
+      { "scroll-snap-type": `${axis} var(--mt-scroll-snap-strictness)` },
       { uses: ["snap"] },
     );
   }
-  api.static("snap-mandatory", { "--chai-scroll-snap-strictness": "mandatory" });
-  api.static("snap-proximity", { "--chai-scroll-snap-strictness": "proximity" });
+  api.static("snap-mandatory", { "--mt-scroll-snap-strictness": "mandatory" });
+  api.static("snap-proximity", { "--mt-scroll-snap-strictness": "proximity" });
 
   for (const [prefix, property, allowNegative] of [
     ["scroll-m", "scroll-margin", true],
@@ -121,10 +121,10 @@ export function registerInteractivity(api) {
   });
   api.functional("will-change", ({ value }) => (value?.arbitrary ? { "will-change": value.value } : null));
 
-  api.static("content-none", { "--chai-content": "none", content: "none" });
+  api.static("content-none", { "--mt-content": "none", content: "none" });
   api.functional("content", ({ value }) => {
     if (!value?.arbitrary) return null;
-    return { "--chai-content": value.value, content: "var(--chai-content)" };
+    return { "--mt-content": value.value, content: "var(--mt-content)" };
   });
 
   api.functional(

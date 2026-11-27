@@ -3,7 +3,7 @@ import { formatNumber } from "../core/values.js";
 import { blendModes } from "./backgrounds.js";
 import { colorKeys, fromScale, resolveColor } from "./helpers.js";
 
-const coloredShadow = (shadow) => shadow.replace(/rgb\([^)]*\)/g, "var(--chai-shadow-color)");
+const coloredShadow = (shadow) => shadow.replace(/rgb\([^)]*\)/g, "var(--mt-shadow-color)");
 
 const percentScale = (value) => {
   if (!value) return null;
@@ -36,9 +36,9 @@ export function registerShadow(api) {
       if (!shadow || (value?.arbitrary && resolveColor({ colors: {} }, value, null))) return null;
       return result({
         decls: {
-          "--chai-shadow": shadow,
-          "--chai-shadow-colored": coloredShadow(shadow),
-          "box-shadow": "var(--chai-ring-offset-shadow, 0 0 #0000), var(--chai-ring-shadow, 0 0 #0000), var(--chai-shadow)",
+          "--mt-shadow": shadow,
+          "--mt-shadow-colored": coloredShadow(shadow),
+          "box-shadow": "var(--mt-ring-offset-shadow, 0 0 #0000), var(--mt-ring-shadow, 0 0 #0000), var(--mt-shadow)",
         },
         uses: ["shadow"],
       });
@@ -52,7 +52,7 @@ export function registerShadow(api) {
       const color = resolveColor(ctx, value, modifier);
       if (!color) return null;
       return result({
-        decls: { "--chai-shadow-color": color, "--chai-shadow": "var(--chai-shadow-colored)" },
+        decls: { "--mt-shadow-color": color, "--mt-shadow": "var(--mt-shadow-colored)" },
         uses: ["shadow"],
       });
     },
@@ -61,10 +61,10 @@ export function registerShadow(api) {
 }
 
 const filterChain =
-  "var(--chai-blur) var(--chai-brightness) var(--chai-contrast) var(--chai-grayscale) var(--chai-hue-rotate) var(--chai-invert) var(--chai-saturate) var(--chai-sepia) var(--chai-drop-shadow)";
+  "var(--mt-blur) var(--mt-brightness) var(--mt-contrast) var(--mt-grayscale) var(--mt-hue-rotate) var(--mt-invert) var(--mt-saturate) var(--mt-sepia) var(--mt-drop-shadow)";
 
 const backdropChain =
-  "var(--chai-backdrop-blur) var(--chai-backdrop-brightness) var(--chai-backdrop-contrast) var(--chai-backdrop-grayscale) var(--chai-backdrop-hue-rotate) var(--chai-backdrop-invert) var(--chai-backdrop-opacity) var(--chai-backdrop-saturate) var(--chai-backdrop-sepia)";
+  "var(--mt-backdrop-blur) var(--mt-backdrop-brightness) var(--mt-backdrop-contrast) var(--mt-backdrop-grayscale) var(--mt-backdrop-hue-rotate) var(--mt-backdrop-invert) var(--mt-backdrop-opacity) var(--mt-backdrop-saturate) var(--mt-backdrop-sepia)";
 
 function filterUtility(api, root, variable, resolve, { backdrop = false, bare = false, negative = false, suggest = null } = {}) {
   api.functional(
@@ -108,7 +108,7 @@ export function registerFilters(api) {
   api.static("filter", { filter: filterChain }, { uses: ["filter"] });
   api.static("filter-none", { filter: "none" });
 
-  filterUtility(api, "blur", "--chai-blur", ({ value }, { theme }) => {
+  filterUtility(api, "blur", "--mt-blur", ({ value }, { theme }) => {
     const resolved = fromScale(theme.blur, value);
     return resolved === null ? null : `blur(${resolved})`;
   }, { bare: true, suggest: (theme) => Object.keys(theme.blur) });
@@ -118,42 +118,42 @@ export function registerFilters(api) {
     ["contrast", "contrast"],
     ["saturate", "saturate"],
   ]) {
-    filterUtility(api, name, `--chai-${name}`, (input) => {
+    filterUtility(api, name, `--mt-${name}`, (input) => {
       const resolved = ratio(input);
       return resolved === null ? null : `${fn}(${resolved})`;
     }, { suggest: ["0", "50", "75", "90", "95", "100", "105", "110", "125", "150", "200"] });
   }
 
-  filterUtility(api, "drop-shadow", "--chai-drop-shadow", ({ value }, { theme }) => {
+  filterUtility(api, "drop-shadow", "--mt-drop-shadow", ({ value }, { theme }) => {
     const resolved = fromScale(theme.dropShadow, value);
     if (resolved === null) return null;
     if (value?.arbitrary) return `drop-shadow(${resolved})`;
     return (Array.isArray(resolved) ? resolved : [resolved]).map((shadow) => `drop-shadow(${shadow})`).join(" ");
   }, { bare: true, suggest: (theme) => Object.keys(theme.dropShadow) });
 
-  filterUtility(api, "grayscale", "--chai-grayscale", toggle("grayscale"), { bare: true, suggest: ["0"] });
-  filterUtility(api, "hue-rotate", "--chai-hue-rotate", hue, { negative: true, suggest: ["0", "15", "30", "60", "90", "180"] });
-  filterUtility(api, "invert", "--chai-invert", toggle("invert"), { bare: true, suggest: ["0"] });
-  filterUtility(api, "sepia", "--chai-sepia", toggle("sepia"), { bare: true, suggest: ["0"] });
+  filterUtility(api, "grayscale", "--mt-grayscale", toggle("grayscale"), { bare: true, suggest: ["0"] });
+  filterUtility(api, "hue-rotate", "--mt-hue-rotate", hue, { negative: true, suggest: ["0", "15", "30", "60", "90", "180"] });
+  filterUtility(api, "invert", "--mt-invert", toggle("invert"), { bare: true, suggest: ["0"] });
+  filterUtility(api, "sepia", "--mt-sepia", toggle("sepia"), { bare: true, suggest: ["0"] });
 
   api.static("backdrop-filter", { "-webkit-backdrop-filter": backdropChain, "backdrop-filter": backdropChain }, { uses: ["backdrop"] });
   api.static("backdrop-filter-none", { "-webkit-backdrop-filter": "none", "backdrop-filter": "none" });
 
-  filterUtility(api, "backdrop-blur", "--chai-backdrop-blur", ({ value }, { theme }) => {
+  filterUtility(api, "backdrop-blur", "--mt-backdrop-blur", ({ value }, { theme }) => {
     const resolved = fromScale(theme.blur, value);
     return resolved === null ? null : `blur(${resolved})`;
   }, { backdrop: true, bare: true, suggest: (theme) => Object.keys(theme.blur) });
 
   for (const name of ["brightness", "contrast", "saturate", "opacity"]) {
-    filterUtility(api, `backdrop-${name}`, `--chai-backdrop-${name}`, (input) => {
+    filterUtility(api, `backdrop-${name}`, `--mt-backdrop-${name}`, (input) => {
       const resolved = ratio(input);
       return resolved === null ? null : `${name}(${resolved})`;
     }, { backdrop: true, suggest: ["0", "50", "100", "150"] });
   }
 
-  filterUtility(api, "backdrop-grayscale", "--chai-backdrop-grayscale", toggle("grayscale"), { backdrop: true, bare: true });
-  filterUtility(api, "backdrop-hue-rotate", "--chai-backdrop-hue-rotate", hue, { backdrop: true, negative: true });
-  filterUtility(api, "backdrop-invert", "--chai-backdrop-invert", toggle("invert"), { backdrop: true, bare: true });
-  filterUtility(api, "backdrop-sepia", "--chai-backdrop-sepia", toggle("sepia"), { backdrop: true, bare: true });
+  filterUtility(api, "backdrop-grayscale", "--mt-backdrop-grayscale", toggle("grayscale"), { backdrop: true, bare: true });
+  filterUtility(api, "backdrop-hue-rotate", "--mt-backdrop-hue-rotate", hue, { backdrop: true, negative: true });
+  filterUtility(api, "backdrop-invert", "--mt-backdrop-invert", toggle("invert"), { backdrop: true, bare: true });
+  filterUtility(api, "backdrop-sepia", "--mt-backdrop-sepia", toggle("sepia"), { backdrop: true, bare: true });
 }
 

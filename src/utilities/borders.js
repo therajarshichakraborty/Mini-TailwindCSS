@@ -85,7 +85,7 @@ export function registerBorderWidth(api) {
         const resolved = widthOf(theme, value);
         if (resolved === null) return null;
         const decls = Object.fromEntries(property.map((name) => [name, resolved]));
-        return result({ rules: [{ selector: divider, decls: { ...decls, "border-style": "var(--chai-border-style, solid)" } }] });
+        return result({ rules: [{ selector: divider, decls: { ...decls, "border-style": "var(--mt-border-style, solid)" } }] });
       },
       { bare: true, suggest: ["0", "2", "4", "8"] },
     );
@@ -183,22 +183,22 @@ export function registerRing(api) {
       if (!width) return null;
       return result({
         decls: {
-          "--chai-ring-offset-shadow":
-            "var(--chai-ring-inset) 0 0 0 var(--chai-ring-offset-width) var(--chai-ring-offset-color)",
-          "--chai-ring-shadow": `var(--chai-ring-inset) 0 0 0 calc(${width} + var(--chai-ring-offset-width)) var(--chai-ring-color)`,
-          "box-shadow": "var(--chai-ring-offset-shadow), var(--chai-ring-shadow), var(--chai-shadow, 0 0 #0000)",
+          "--mt-ring-offset-shadow":
+            "var(--mt-ring-inset) 0 0 0 var(--mt-ring-offset-width) var(--mt-ring-offset-color)",
+          "--mt-ring-shadow": `var(--mt-ring-inset) 0 0 0 calc(${width} + var(--mt-ring-offset-width)) var(--mt-ring-color)`,
+          "box-shadow": "var(--mt-ring-offset-shadow), var(--mt-ring-shadow), var(--mt-shadow, 0 0 #0000)",
         },
         uses: ["shadow"],
       });
     },
     { bare: true, suggest: ["0", "1", "2", "4", "8"] },
   );
-  api.static("ring-inset", { "--chai-ring-inset": "inset" });
+  api.static("ring-inset", { "--mt-ring-inset": "inset" });
   api.functional(
     "ring",
     ({ value, modifier }, ctx) => {
       const color = resolveColor(ctx, value, modifier);
-      return color ? result({ decls: { "--chai-ring-color": color }, uses: ["shadow"] }) : null;
+      return color ? result({ decls: { "--mt-ring-color": color }, uses: ["shadow"] }) : null;
     },
     { suggest: colorKeys },
   );
@@ -207,7 +207,7 @@ export function registerRing(api) {
     ({ value }) => {
       if (!value) return null;
       const width = value.arbitrary ? (isLength(value.value) ? value.value : null) : /^\d+$/.test(value.value) ? `${value.value}px` : null;
-      return width ? result({ decls: { "--chai-ring-offset-width": width }, uses: ["shadow"] }) : null;
+      return width ? result({ decls: { "--mt-ring-offset-width": width }, uses: ["shadow"] }) : null;
     },
     { suggest: ["0", "1", "2", "4", "8"] },
   );
@@ -215,7 +215,7 @@ export function registerRing(api) {
     "ring-offset",
     ({ value, modifier }, ctx) => {
       const color = resolveColor(ctx, value, modifier);
-      return color ? result({ decls: { "--chai-ring-offset-color": color }, uses: ["shadow"] }) : null;
+      return color ? result({ decls: { "--mt-ring-offset-color": color }, uses: ["shadow"] }) : null;
     },
     { suggest: colorKeys },
   );
