@@ -21,16 +21,20 @@ html:not([data-mini-tailwind-ready]) body {
 
 body {
   transition: opacity 0.4s ease;
-  font-feature-settings: "ss01", "cv11";
+  font-feature-settings: "cv11", "ss01", "ss03";
 }
 
 ::selection {
   background: rgb(127 127 127 / 0.28);
 }
 
-.scrollbar-thin {
-  scrollbar-width: thin;
-  scrollbar-color: var(--line-strong) transparent;
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
 }
 
 .reveal {
